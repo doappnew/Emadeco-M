@@ -53,7 +53,7 @@ async function setup(withKey = true, extra: Record<string, string> = {}) {
   return { http, store, pi, login };
 }
 
-const delivery = { recipient_name: 'Awa Koffi', phone: '+229 97 00 00 00', country: 'Bénin', city: 'Cotonou', address: 'Rue 123, quartier Fidjrossè', landmark: 'Près de la pharmacie' };
+const delivery = { recipient_name: 'Awa Koffi', phone: '+1 514 555 0100', apartment: '204', street_number: '123', street_name: 'rue Sainte-Catherine Est', city: 'Montréal', province: 'QC', postal_code: 'h2x1y4' };
 
 describe('boutique — accès et catalogue', () => {
   it('exige une connexion', async () => {
@@ -82,7 +82,11 @@ describe('boutique — commande', () => {
     expect(r.status).toBe(201);
     expect(r.body.order.total_pi).toBeCloseTo(p.price_pi * 3, 4);
     expect(r.body.order.status).toBe('awaiting_payment');
-    expect(r.body.order.city).toBe('Cotonou');
+    expect(r.body.order.city).toBe('Montréal');
+    expect(r.body.order.province).toBe('QC');
+    expect(r.body.order.postal_code).toBe('H2X 1Y4');
+    expect(r.body.order.country).toBe('Canada');
+    expect(r.body.order.address).toBe('app. 204, 123 rue Sainte-Catherine Est');
   });
 
   it('refuse un prix envoyé par le navigateur, une adresse absente et un produit inactif', async () => {
@@ -248,7 +252,7 @@ describe('administration de la boutique', () => {
     expect((await http.patch(`/api/admin/shop/orders/${o.id}`).set(boss.auth).send({ status: 'paid' })).status).toBe(400);
     const list = await http.get('/api/admin/shop/orders').set(boss.auth);
     expect(list.body.orders[0].client_name).toBeTruthy();
-    expect(list.body.orders[0].address).toContain('Rue 123');
+    expect(list.body.orders[0].address).toContain('123 rue Sainte-Catherine');
     expect((await store.select('notifications', { eq: { user_id: alice.id } })).length).toBeGreaterThan(0);
     const sum = await http.get('/api/admin/shop/summary').set(boss.auth);
     expect(sum.body.paid_total_pi).toBeCloseTo(p.price_pi, 4);

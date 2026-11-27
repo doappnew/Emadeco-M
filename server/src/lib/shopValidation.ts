@@ -18,14 +18,29 @@ const pricePi = z
   .max(100000)
   .refine((n) => Math.abs(n * 10000 - Math.round(n * 10000)) < 1e-6, '4 décimales au maximum.');
 
+export const PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT'] as const;
+
+/** Code postal canadien : A1A 1A1 (espace facultatif à la saisie, majuscules ensuite). */
+const postalCode = z.preprocess(
+  (v) => {
+    if (typeof v !== 'string') return v;
+    const c = v.replace(/\s+/g, '').toUpperCase();
+    return /^[A-Z][0-9][A-Z][0-9][A-Z][0-9]$/.test(c) ? `${c.slice(0, 3)} ${c.slice(3)}` : v;
+  },
+  z.string().regex(/^[A-Z][0-9][A-Z] [0-9][A-Z][0-9]$/, 'Code postal invalide (exemple : H2X 1Y4).'),
+);
+
+/** Adresse de livraison au Canada : appartement, numéro civique, rue, ville, province, code postal. */
 export const deliverySchema = z
   .object({
     recipient_name: text(2, 80),
     phone: z.preprocess(pre, z.string().regex(/^[+0-9 ()-]{6,30}$/, 'Numéro de téléphone invalide.')),
-    country: text(2, 60),
+    apartment: optText(20),
+    street_number: text(1, 12),
+    street_name: text(2, 120),
     city: text(2, 80),
-    address: text(5, 200),
-    landmark: optText(150),
+    province: z.enum(PROVINCES),
+    postal_code: postalCode,
     notes: optText(500),
   })
   .strict();

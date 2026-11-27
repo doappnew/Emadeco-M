@@ -37,11 +37,7 @@ export default function Splash() {
       <img className="splash-bg" src="/img/shop/p08.webp" alt="" />
       <div className="splash-shade" />
       <div className="splash-body">
-        <span className="splash-mark" aria-hidden>
-          E
-        </span>
-        <h1>EMADECO</h1>
-        <p className="splash-sub">Décoration &amp; Événements</p>
+        <img className="splash-logo" src="/img/logo.webp" alt="EMADECO Événements" />
         <span className="splash-line" aria-hidden />
         <p className="splash-tag">Vos événements, notre passion</p>
       </div>

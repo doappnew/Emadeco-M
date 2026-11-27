@@ -56,7 +56,7 @@ beforeAll(async () => {
     insert into provider_profiles (id, profile_id, business_name, status) values
       ('${PP}','${P}','Déco Approuvée','approved'), ('${PP2}','${P2}','Déco En Attente','pending');
     insert into service_requests (id, client_id, provider_id, event_type, event_date, event_location)
-      values ('${REQ}','${A}','${PP}','Mariage', current_date + 30, 'Cotonou');
+      values ('${REQ}','${A}','${PP}','Mariage', current_date + 30, 'Montréal');
     insert into request_messages (request_id, sender_id, body) values ('${REQ}','${A}','Bonjour');
     insert into notifications (user_id, type, title) values ('${A}','system','Pour alice'), ('${B}','system','Pour bob');
     insert into favorites (user_id, provider_id) values ('${A}','${PP}');
@@ -235,13 +235,17 @@ describe('RLS — écriture', () => {
 });
 
 describe('boutique — SQL', () => {
-  it('la base démarre sans produit (l’administrateur saisit les produits et les prix)', async () => {
-    expect((await q('select count(*)::int n from products'))[0]!.n).toBe(0);
+  it('la base démarre avec le catalogue d’exemple (13 produits, prix modifiables par l’administrateur)', async () => {
+    expect((await q('select count(*)::int n from products'))[0]!.n).toBe(13);
+    expect((await q("select count(*)::int n from products where image_path like '/img/shop/u%'"))[0]!.n).toBe(13);
   });
   it('anonyme : voit les produits actifs, jamais les inactifs ni les commandes', async () => {
     await db.exec(`insert into products (title, price_pi, is_active) values ('Actif', 1, true), ('Inactif', 1, false)`);
     await as(null, async () => {
-      expect((await q('select title from products')).map((r) => r.title)).toEqual(['Actif']);
+      const titles = (await q('select title from products')).map((r) => r.title);
+      expect(titles).toContain('Actif');
+      expect(titles).not.toContain('Inactif');
+      expect(titles.length).toBe(14);
       expect((await q('select count(*)::int n from orders'))[0]!.n).toBe(0);
     });
     await db.exec(`delete from products`);
@@ -249,11 +253,11 @@ describe('boutique — SQL', () => {
   it('un utilisateur ne peut ni créer un produit ni une commande directement (serveur uniquement)', async () => {
     await as(A, async () => {
       await expect(db.exec(`insert into products (title, price_pi) values ('Pirate', 0.01)`)).rejects.toThrow();
-      await expect(db.exec(`insert into orders (client_id, product_title, quantity, unit_price_pi, total_pi, recipient_name, phone, country, city, address) values ('${A}','x',1,1,1,'Nom X','123456','BJ','Cotonou','Adresse 1')`)).rejects.toThrow();
+      await expect(db.exec(`insert into orders (client_id, product_title, quantity, unit_price_pi, total_pi, recipient_name, phone, country, city, address) values ('${A}','x',1,1,1,'Nom X','123456','BJ','Montréal','Adresse 1')`)).rejects.toThrow();
     });
   });
   it('contraintes : quantité et montant', async () => {
-    await expect(db.exec(`insert into orders (client_id, product_title, quantity, unit_price_pi, total_pi, recipient_name, phone, country, city, address) values ('${A}','x',0,1,1,'Nom X','123456','BJ','Cotonou','Adresse 1')`)).rejects.toThrow();
+    await expect(db.exec(`insert into orders (client_id, product_title, quantity, unit_price_pi, total_pi, recipient_name, phone, country, city, address) values ('${A}','x',0,1,1,'Nom X','123456','BJ','Montréal','Adresse 1')`)).rejects.toThrow();
     await expect(db.exec(`insert into products (title, price_pi) values ('Gratuit', 0)`)).rejects.toThrow();
   });
   });

@@ -43,19 +43,19 @@ export async function seedCategories(store: Store): Promise<void> {
 export async function seedDemo(store: Store): Promise<void> {
   const now = new Date().toISOString();
   await store.insert('profiles', [
-    { id: DEMO_IDS.client, pi_uid: 'demo-client', pi_username: 'demo_client', display_name: 'Client Démo', role: 'client', status: 'active', city: 'Cotonou', is_demo: true, updated_at: now },
+    { id: DEMO_IDS.client, pi_uid: 'demo-client', pi_username: 'demo_client', display_name: 'Client Démo', role: 'client', status: 'active', city: 'Montréal', is_demo: true, updated_at: now },
     { id: DEMO_IDS.admin, pi_uid: 'demo-admin', pi_username: 'demo_admin', display_name: 'Admin Démo', role: 'admin', status: 'active', is_demo: true, updated_at: now },
-    { id: P(1), pi_uid: 'demo-001', pi_username: 'demo_elegance', display_name: 'Élégance Déco (démo)', role: 'provider', status: 'active', city: 'Cotonou', is_demo: true, updated_at: now },
-    { id: P(2), pi_uid: 'demo-002', pi_username: 'demo_ambiance', display_name: 'Ambiance Chic (démo)', role: 'provider', status: 'active', city: 'Porto-Novo', is_demo: true, updated_at: now },
-    { id: P(3), pi_uid: 'demo-003', pi_username: 'demo_reve', display_name: 'Rêve & Couleurs (démo)', role: 'provider', status: 'active', city: 'Abomey-Calavi', is_demo: true, updated_at: now },
-    { id: P(4), pi_uid: 'demo-004', pi_username: 'demo_events', display_name: 'Fleur d’Événement (démo)', role: 'provider', status: 'active', city: 'Cotonou', is_demo: true, updated_at: now },
+    { id: P(1), pi_uid: 'demo-001', pi_username: 'demo_elegance', display_name: 'Élégance Déco (démo)', role: 'provider', status: 'active', city: 'Montréal', is_demo: true, updated_at: now },
+    { id: P(2), pi_uid: 'demo-002', pi_username: 'demo_ambiance', display_name: 'Ambiance Chic (démo)', role: 'provider', status: 'active', city: 'Québec', is_demo: true, updated_at: now },
+    { id: P(3), pi_uid: 'demo-003', pi_username: 'demo_reve', display_name: 'Rêve & Couleurs (démo)', role: 'provider', status: 'active', city: 'Laval', is_demo: true, updated_at: now },
+    { id: P(4), pi_uid: 'demo-004', pi_username: 'demo_events', display_name: 'Fleur d’Événement (démo)', role: 'provider', status: 'active', city: 'Montréal', is_demo: true, updated_at: now },
   ]);
 
   const providers = [
-    [1, 'Élégance Déco (démo)', 'Profil fictif de démonstration. Décoration de mariages et de salles de réception : arches florales, drapés, tables d’honneur.', ['Mariages', 'Salles de réception', 'Arches florales'], ['Cotonou', 'Abomey-Calavi', 'Ouidah'], 'Cotonou', '/img/cat-mariages.webp'],
-    [2, 'Ambiance Chic (démo)', 'Profil fictif de démonstration. Événements corporatifs, lancements de produits et soirées de gala.', ['Événements corporatifs', 'Gala', 'Éclairage'], ['Porto-Novo', 'Cotonou', 'Sèmè-Podji'], 'Porto-Novo', '/img/cat-evenements-corporatifs.webp'],
-    [3, 'Rêve & Couleurs (démo)', 'Profil fictif de démonstration. Anniversaires, baby showers et arches de ballons.', ['Anniversaires', 'Baby showers', 'Ballons'], ['Abomey-Calavi', 'Cotonou'], 'Abomey-Calavi', '/img/cat-anniversaires.webp'],
-    [4, 'Fleur d’Événement (démo)', 'Profil fictif de démonstration. Location de matériel décoratif, tentes et décoration de voitures de cortège.', ['Location de matériel', 'Tentes', 'Voitures'], ['Cotonou', 'Porto-Novo', 'Parakou'], 'Cotonou', '/img/cat-location-materiel.webp'],
+    [1, 'Élégance Déco (démo)', 'Profil fictif de démonstration. Décoration de mariages et de salles de réception : arches florales, drapés, tables d’honneur.', ['Mariages', 'Salles de réception', 'Arches florales'], ['Montréal', 'Laval', 'Brossard'], 'Montréal', '/img/cat-mariages.webp'],
+    [2, 'Ambiance Chic (démo)', 'Profil fictif de démonstration. Événements corporatifs, lancements de produits et soirées de gala.', ['Événements corporatifs', 'Gala', 'Éclairage'], ['Québec', 'Montréal', 'Longueuil'], 'Québec', '/img/cat-evenements-corporatifs.webp'],
+    [3, 'Rêve & Couleurs (démo)', 'Profil fictif de démonstration. Anniversaires, baby showers et arches de ballons.', ['Anniversaires', 'Baby showers', 'Ballons'], ['Laval', 'Montréal'], 'Laval', '/img/cat-anniversaires.webp'],
+    [4, 'Fleur d’Événement (démo)', 'Profil fictif de démonstration. Location de matériel décoratif, tentes et décoration de voitures de cortège.', ['Location de matériel', 'Tentes', 'Voitures'], ['Montréal', 'Québec', 'Gatineau'], 'Montréal', '/img/cat-location-materiel.webp'],
   ] as const;
   await store.insert(
     'provider_profiles',

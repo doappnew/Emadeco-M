@@ -5,7 +5,10 @@ import { formatDateTime } from '../../lib/format';
 import { useAsync } from '../../lib/hooks';
 import { formatPi, ORDER_TONE, type Order, type OrderStatus, type Product } from '../../lib/shop';
 
-const PRESETS = Array.from({ length: 28 }, (_, i) => `/img/shop/p${String(i + 1).padStart(2, '0')}.webp`);
+const PRESETS = [
+  ...Array.from({ length: 13 }, (_, i) => `/img/shop/u${String(i + 1).padStart(2, '0')}.webp`),
+  ...Array.from({ length: 28 }, (_, i) => `/img/shop/p${String(i + 1).padStart(2, '0')}.webp`),
+];
 
 interface CatalogData {
   categories: { id: string; name: string; slug: string }[];
@@ -173,7 +176,7 @@ function ProductForm({ cats, product, onClose }: { cats: CatalogData['categories
           <option value="">— Choisir —</option>
           {PRESETS.map((p, i) => (
             <option key={p} value={p}>
-              Photo {i + 1}
+              {p.includes('/u') ? `Mes photos ${i + 1}` : `Photo ${i - 12}`}
             </option>
           ))}
         </select>
@@ -293,8 +296,7 @@ export function AdminOrders() {
             <p>
               <strong>Livrer à :</strong> {o.recipient_name}, {o.phone}
               <br />
-              {o.address}, {o.city}, {o.country}
-              {o.landmark ? ` (repère : ${o.landmark})` : ''}
+              {o.address}, {o.city} ({o.province ?? ''}) {o.postal_code ?? ''}, {o.country}
             </p>
             {o.notes && <p className="muted">Précisions : {o.notes}</p>}
             {o.pi_txid && <p className="muted small">Transaction : {o.pi_txid.slice(0, 16)}…</p>}

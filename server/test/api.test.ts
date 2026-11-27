@@ -20,7 +20,7 @@ describe('catalogue public', () => {
   it('filtre par catégorie, zone et recherche (accents ignorés)', async () => {
     const byCat = await h.http.get('/api/providers?category=evenements-corporatifs').expect(200);
     expect(byCat.body.providers.map((p: { id: string }) => p.id)).toEqual([DEMO_PROVIDER_2_ID]);
-    const byZone = await h.http.get('/api/providers?zone=sème-podji').expect(200);
+    const byZone = await h.http.get('/api/providers?zone=longueuil').expect(200);
     expect(byZone.body.providers.length).toBe(1);
     const byQ = await h.http.get('/api/providers?q=evenement').expect(200);
     expect(byQ.body.providers.length).toBeGreaterThan(0);
@@ -203,7 +203,7 @@ describe('espace prestataire', () => {
     await h.http
       .post('/api/me/provider')
       .set(carol.auth)
-      .send({ business_name: 'Carol Déco', specialties: ['Mariages'], service_zones: ['Cotonou'], city: 'Cotonou' })
+      .send({ business_name: 'Carol Déco', specialties: ['Mariages'], service_zones: ['Montréal'], city: 'Montréal' })
       .expect(201);
     await h.http.post('/api/me/provider').set(carol.auth).send({ business_name: 'Encore' }).expect(409);
     const mine = await h.http.get('/api/provider/me').set(carol.auth).expect(200);

@@ -72,14 +72,8 @@ export default function OrderDetail() {
         <dd>{o.phone}</dd>
         <dt>Adresse</dt>
         <dd>
-          {o.address}, {o.city}, {o.country}
+          {o.address}, {o.city} ({o.province ?? ''}) {o.postal_code ?? ''}, {o.country}
         </dd>
-        {o.landmark && (
-          <>
-            <dt>Repère</dt>
-            <dd>{o.landmark}</dd>
-          </>
-        )}
         <dt>Commandée le</dt>
         <dd>{formatDateTime(o.created_at)}</dd>
         {o.paid_at && (

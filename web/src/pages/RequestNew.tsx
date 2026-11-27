@@ -191,7 +191,7 @@ export default function RequestNew() {
           <Field label="Date de l’événement *" error={errors.event_date}>
             <input type="date" min={todayISO()} value={f.event_date} onChange={set('event_date')} />
           </Field>
-          <Field label="Lieu de l’événement *" error={errors.event_location} hint="Ville, quartier, nom de la salle…">
+          <Field label="Lieu de l’événement *" error={errors.event_location} hint="Adresse, ville, nom de la salle…">
             <input value={f.event_location} onChange={set('event_location')} maxLength={200} autoComplete="off" />
           </Field>
           <Field label="Nombre approximatif d’invités" error={errors.guests_approx}>

@@ -11,17 +11,7 @@ const TABS = [
 ];
 
 export function Logo({ small }: { small?: boolean }) {
-  return (
-    <span className={`logo ${small ? 'logo-sm' : ''}`} aria-label="EMADECO">
-      <span className="logo-mark" aria-hidden>
-        E
-      </span>
-      <span className="logo-text">
-        <strong>EMADECO</strong>
-        {!small && <em>Événements &amp; Décoration</em>}
-      </span>
-    </span>
-  );
+  return <img src="/img/logo.webp" alt="EMADECO Événements" className={`logo-img ${small ? 'logo-img-sm' : ''}`} width={small ? 100 : 220} height={small ? 62 : 137} />;
 }
 
 /** Coque de l'application : en-tête, contenu, navigation mobile à cinq onglets. */

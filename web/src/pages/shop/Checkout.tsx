@@ -5,9 +5,9 @@ import { ErrorState, Field, Img, Spinner, useToast } from '../../components/ui';
 import { api, errorMessage } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { useAsync } from '../../lib/hooks';
-import { formatPi, payOrder, type Delivery, type Order, type Product } from '../../lib/shop';
+import { formatPi, payOrder, PROVINCES, type Delivery, type Order, type Product } from '../../lib/shop';
 
-const EMPTY: Delivery = { recipient_name: '', phone: '', country: 'Bénin', city: '', address: '', landmark: '', notes: '' };
+const EMPTY: Delivery = { recipient_name: '', phone: '', apartment: '', street_number: '', street_name: '', city: '', province: 'QC', postal_code: '', notes: '' };
 
 /** Commande : informations de livraison d'abord, paiement Pi ensuite. */
 export default function Checkout() {
@@ -18,7 +18,7 @@ export default function Checkout() {
   const { user, config } = useAuth();
   const qty = Math.min(50, Math.max(1, Number(params.get('qty')) || 1));
   const { data, loading, error, reload } = useAsync(() => api.get<{ product: Product }>(`/shop/products/${id}`), [id]);
-  const [f, setF] = useState<Delivery>({ ...EMPTY, recipient_name: user?.display_name ?? '', city: user?.city ?? '' });
+  const [f, setF] = useState<Delivery>({ ...EMPTY, recipient_name: user?.display_name ?? '' });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
@@ -37,7 +37,7 @@ export default function Checkout() {
       const body = {
         product_id: p.id,
         quantity: qty,
-        delivery: { ...f, landmark: f.landmark || undefined, notes: f.notes || undefined },
+        delivery: { ...f, apartment: f.apartment || undefined, notes: f.notes || undefined },
       };
       order = (await api.post<{ order: Order }>('/shop/orders', body)).order;
       const result = await payOrder(order, config?.pi_sandbox ?? false);
@@ -83,17 +83,29 @@ export default function Checkout() {
         <Field label="Téléphone *" hint="Pour vous joindre à la livraison.">
           <input value={f.phone} onChange={on('phone')} required inputMode="tel" pattern="[+0-9 ()\-]{6,30}" maxLength={30} autoComplete="tel" />
         </Field>
-        <Field label="Pays *">
-          <input value={f.country} onChange={on('country')} required minLength={2} maxLength={60} autoComplete="country-name" />
+        <Field label="Appartement / bureau" hint="Facultatif (exemple : 204).">
+          <input value={f.apartment} onChange={on('apartment')} maxLength={20} autoComplete="address-line2" />
+        </Field>
+        <Field label="Numéro civique *">
+          <input value={f.street_number} onChange={on('street_number')} required maxLength={12} autoComplete="address-line1" />
+        </Field>
+        <Field label="Rue *" hint="Exemple : rue Sainte-Catherine Est">
+          <input value={f.street_name} onChange={on('street_name')} required minLength={2} maxLength={120} />
         </Field>
         <Field label="Ville *">
           <input value={f.city} onChange={on('city')} required minLength={2} maxLength={80} autoComplete="address-level2" />
         </Field>
-        <Field label="Adresse / quartier où vous habitez *">
-          <textarea value={f.address} onChange={on('address')} required minLength={5} maxLength={200} rows={3} />
+        <Field label="Province ou territoire *">
+          <select value={f.province} onChange={on('province')} required autoComplete="address-level1">
+            {PROVINCES.map((p) => (
+              <option key={p.code} value={p.code}>
+                {p.name}
+              </option>
+            ))}
+          </select>
         </Field>
-        <Field label="Point de repère">
-          <input value={f.landmark} onChange={on('landmark')} maxLength={150} placeholder="Près de…" />
+        <Field label="Code postal *" hint="Exemple : H2X 1Y4">
+          <input value={f.postal_code} onChange={on('postal_code')} required maxLength={7} pattern="[A-Za-z][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]" autoComplete="postal-code" />
         </Field>
         <Field label="Précisions pour l’administrateur">
           <textarea value={f.notes} onChange={on('notes')} maxLength={500} rows={2} />

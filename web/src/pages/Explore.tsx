@@ -67,7 +67,7 @@ export default function Explore() {
       </div>
       <div className="search search-light">
         <MapPin size={18} aria-hidden />
-        <input value={zone} onChange={(e) => setZone(e.target.value)} placeholder="Ville ou zone (ex. Cotonou)" aria-label="Localisation" maxLength={80} />
+        <input value={zone} onChange={(e) => setZone(e.target.value)} placeholder="Ville ou zone (ex. Montréal)" aria-label="Localisation" maxLength={80} />
       </div>
 
       <div className="chips-row" role="group" aria-label="Catégories">

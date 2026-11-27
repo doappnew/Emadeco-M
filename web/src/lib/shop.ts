@@ -38,6 +38,8 @@ export interface Order {
   phone: string;
   country: string;
   city: string;
+  province: string | null;
+  postal_code: string | null;
   address: string;
   landmark: string | null;
   notes: string | null;
@@ -48,13 +50,31 @@ export interface Order {
   pi_txid?: string | null;
 }
 
+export const PROVINCES: { code: string; name: string }[] = [
+  { code: 'QC', name: 'Québec' },
+  { code: 'ON', name: 'Ontario' },
+  { code: 'BC', name: 'Colombie-Britannique' },
+  { code: 'AB', name: 'Alberta' },
+  { code: 'MB', name: 'Manitoba' },
+  { code: 'SK', name: 'Saskatchewan' },
+  { code: 'NS', name: 'Nouvelle-Écosse' },
+  { code: 'NB', name: 'Nouveau-Brunswick' },
+  { code: 'NL', name: 'Terre-Neuve-et-Labrador' },
+  { code: 'PE', name: 'Île-du-Prince-Édouard' },
+  { code: 'NT', name: 'Territoires du Nord-Ouest' },
+  { code: 'NU', name: 'Nunavut' },
+  { code: 'YT', name: 'Yukon' },
+];
+
 export interface Delivery {
   recipient_name: string;
   phone: string;
-  country: string;
+  apartment?: string;
+  street_number: string;
+  street_name: string;
   city: string;
-  address: string;
-  landmark?: string;
+  province: string;
+  postal_code: string;
   notes?: string;
 }
 

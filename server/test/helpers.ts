@@ -55,7 +55,7 @@ export const validRequest = (over: Record<string, unknown> = {}) => ({
   provider_id: DEMO_PROVIDER_ID,
   event_type: 'Mariage',
   event_date: futureDate(),
-  event_location: 'Cotonou, salle Les Palmiers',
+  event_location: 'Montréal, salle Les Palmiers',
   guests_approx: 150,
   theme: 'Ivoire et or',
   colors: 'Ivoire, vert, or',
