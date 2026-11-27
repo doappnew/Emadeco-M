@@ -62,7 +62,7 @@ describe('boutique — accès et catalogue', () => {
     expect((await http.post('/api/shop/orders').send({})).status).toBe(401);
   });
 
-  it('liste uniquement les produits actifs, avec prix de test et catégorie', async () => {
+  it('liste uniquement les produits actifs, avec prix et catégorie', async () => {
     const { http, login } = await setup();
     const u = await login('alice');
     const r = await http.get('/api/shop/products').set(u.auth);

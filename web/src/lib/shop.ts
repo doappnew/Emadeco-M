@@ -58,7 +58,7 @@ export interface Delivery {
   notes?: string;
 }
 
-/** « 0,85 π » — prix de test sur le réseau d'essai. */
+/** « 0,85 π » — prix en Pi. */
 export const formatPi = (n: number) => `${n.toLocaleString('fr-FR', { maximumFractionDigits: 4 })} π`;
 
 export const ORDER_TONE: Record<OrderStatus, 'info' | 'warn' | 'ok' | 'bad' | 'muted'> = {

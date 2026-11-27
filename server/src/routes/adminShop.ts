@@ -19,7 +19,7 @@ const NEXT: Record<string, string[]> = {
   cancelled: [],
 };
 
-/** Administration de la boutique : produits (prix de test) et suivi des commandes. */
+/** Administration de la boutique : produits (prix en Pi) et suivi des commandes. */
 export function adminShopRoutes(ctx: Ctx) {
   const { store } = ctx;
   const r = Router();

@@ -25,7 +25,6 @@ export interface ProviderRef {
 
 export interface AppConfig {
   demo_mode: boolean;
-  pi_network: 'testnet' | 'mainnet';
   pi_sandbox: boolean;
 }
 

@@ -18,7 +18,6 @@ const envSchema = z.object({
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(20).optional(),
   PI_API_BASE: z.string().url().default('https://api.minepi.com/v2'),
   PI_API_KEY: z.string().optional(),
-  PI_NETWORK: z.enum(['testnet', 'mainnet']).default('mainnet'),
   PI_VALIDATION_KEY: z.string().optional(),
   PI_SANDBOX: z.enum(['true', 'false']).optional(),
   ADMIN_PI_USERNAMES: z.string().optional(),
@@ -33,7 +32,7 @@ export interface Config {
   port: number;
   sessionSecret: string;
   supabase: { url: string; serviceKey: string } | null;
-  pi: { apiBase: string; apiKey: string | null; network: 'testnet' | 'mainnet'; validationKey: string | null; sandbox: boolean; maxPayment: number | null };
+  pi: { apiBase: string; apiKey: string | null; validationKey: string | null; sandbox: boolean; maxPayment: number | null };
   adminUsernames: string[];
   /** Connexion de démonstration (jamais active en production). */
   demoMode: boolean;
@@ -79,7 +78,6 @@ export function loadConfig(rawEnv: NodeJS.ProcessEnv = process.env): Config {
     pi: {
       apiBase: e.PI_API_BASE.replace(/\/$/, ''),
       apiKey: e.PI_API_KEY ?? null,
-      network: e.PI_NETWORK,
       validationKey: e.PI_VALIDATION_KEY?.trim() || null,
       sandbox: e.PI_SANDBOX === 'true',
       // Plafond par commande, en Pi (phase de test). Absent, invalide ou ≤ 0 : aucun plafond.

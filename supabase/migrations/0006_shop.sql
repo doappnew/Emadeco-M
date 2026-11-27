@@ -1,4 +1,4 @@
--- EMADECO — boutique : produits (prix de test en Pi) et commandes.
+-- EMADECO — boutique : produits (prix en Pi) et commandes.
 -- Les montants sont décidés par le serveur ; le navigateur n'envoie jamais de prix.
 
 create type public.order_status as enum ('awaiting_payment', 'paid', 'preparing', 'delivered', 'cancelled');

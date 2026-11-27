@@ -11,7 +11,7 @@ const imagePath = z
   .max(300)
   .refine((u) => u.startsWith('/img/') || u.startsWith('products/'), 'Chemin d’image invalide.');
 
-/** Prix de test en Pi : positif, 4 décimales au plus. */
+/** Prix en Pi : positif, 4 décimales au plus. */
 const pricePi = z
   .number()
   .positive('Le prix doit être supérieur à 0.')

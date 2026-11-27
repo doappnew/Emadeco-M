@@ -1,6 +1,6 @@
 import type { Store } from './types.js';
 
-/** Produits de démonstration (mémoire uniquement). En production, ils viennent de la migration 0007. */
+/** Produits de démonstration (mémoire uniquement). En production, les produits sont saisis par l'administrateur. */
 export async function seedProducts(store: Store): Promise<void> {
   const cats = await store.select('service_categories');
   const by = (slug: string) => cats.find((c) => c.slug === slug)?.id ?? null;

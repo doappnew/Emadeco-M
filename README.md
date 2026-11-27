@@ -7,7 +7,7 @@ Application web mobile de **mise en relation** entre clients et prestataires de 
 - **Administrateur** : validation des prestataires, modération des photos, utilisateurs, catégories, demandes, signalements, statistiques, journal des actions.
 
 > **Aucun budget, tarif, prix, fourchette, devis ou estimation n'existe dans l'application** (ni champ, ni colonne SQL, ni filtre). Le serveur refuse tout champ inconnu dans une demande, et `npm run check:budget` fait échouer la CI si ce vocabulaire apparaît dans le code.
-> **Version Mainnet — argent réel (Pi).** Ce dépôt est séparé de la version Testnet (`doappnew/Emadeco-testnet`) : projet Supabase, service Render, application Pi, clés et portefeuille distincts. **Paiements Pi : uniquement dans la boutique.** Les demandes, prestataires et l'exploration restent sans paiement ; le cœur du produit est la mise en relation (voir §9). Les paiements sont décidés et vérifiés côté serveur (`PI_API_KEY` obligatoire pour la boutique).
+> **Paiements en Pi réels.** **Paiements Pi : uniquement dans la boutique.** Les demandes, prestataires et l'exploration restent sans paiement ; le cœur du produit est la mise en relation (voir §9). Les paiements sont décidés et vérifiés côté serveur (`PI_API_KEY` obligatoire pour la boutique).
 
 ---
 
@@ -17,7 +17,7 @@ Application web mobile de **mise en relation** entre clients et prestataires de 
 emadeco/
 ├─ web/        React 18 + TypeScript + Vite (mobile-first, thème vert / or / ivoire / beige rosé)
 ├─ server/     Node 22 + Express + TypeScript (API, sécurité, vérification Pi)
-├─ supabase/   migrations SQL (schéma, RLS, stockage, catégories) + seed de démonstration
+├─ supabase/   migrations SQL (schéma, RLS, stockage, catégories, boutique)
 ├─ scripts/    garde-fou « aucun budget »
 └─ render.yaml blueprint d'hébergement (un seul service : API + frontend compilé)
 ```
@@ -78,7 +78,7 @@ Développement avec rechargement : `cp .env.example .env` puis `npm run dev` (AP
    3. `supabase/migrations/0003_storage.sql` — buckets `portfolio` (public) et `inspiration` (privé), 5 Mo, JPEG/PNG/WebP
    4. `supabase/migrations/0004_categories.sql` — 10 catégories de services
    *(ou, avec la CLI Supabase : `supabase link` puis `supabase db push`)*
-3. **Ne chargez aucune donnée d'exemple en Mainnet.** Les fichiers de `supabase/optional/` (prestataires fictifs, produits aux prix d'essai) sont réservés au Testnet. La boutique démarre vide : l'administrateur saisit les vrais produits et prix depuis Administration → Produits.
+3. La boutique démarre vide : l'administrateur saisit les produits et les prix depuis Administration → Produits.
 4. **Settings → API** : copiez l'**URL du projet** et la clé **`service_role`** dans les variables d'environnement de l'hébergeur (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`). La clé `service_role` ne doit **jamais** aller dans le frontend, Git ou un chat.
 5. Vérifiez dans **Table Editor** que les 11 tables affichent « RLS enabled ».
 
@@ -89,9 +89,8 @@ Développement avec rechargement : `cp .env.example .env` puis `npm run dev` (AP
 1. Ouvrez le Pi Developer Portal (depuis Pi Browser, menu *Develop*) et **enregistrez l'application**.
 2. **URL de l'application** : l'URL HTTPS de votre hébergement (ex. `https://emadeco.onrender.com`). Une adresse `*.pinet.com` appartient à Pi et ne permet pas de déposer le fichier de vérification : utilisez votre propre domaine.
 3. **Vérification du domaine** : le portail affiche une clé. Copiez-la dans la variable `PI_VALIDATION_KEY` de l'hébergeur ; elle est servie sur `https://<votre-domaine>/validation-key.txt`. Cliquez ensuite sur « Verify » dans le portail.
-4. **Mainnet** : `PI_NETWORK=mainnet`. Utilisez une application Pi Mainnet **distincte** de celle du Testnet (URL Render Mainnet vérifiée, clé API et portefeuille d'application propres).
-5. Si vous utilisez le bac à sable Pi, mettez `PI_SANDBOX=true` (transmis à `Pi.init({ sandbox: true })`).
-6. **Avant d'ouvrir au public** : KYC du propriétaire, portefeuille d'application créé dans le Developer Portal, liste de contrôle Mainnet de Pi (§8). Faites un premier achat réel de faible montant pour vérifier le parcours complet.
+4. Utilisez une application Pi dédiée (URL Render vérifiée, clé API et portefeuille d'application propres).
+5. **Avant d'ouvrir au public** : KYC du propriétaire, portefeuille d'application créé dans le Developer Portal, liste de contrôle Mainnet de Pi (§8). Faites un premier achat réel de faible montant pour vérifier le parcours complet.
 
 Scopes demandés : `username` à la connexion (aucune adresse de portefeuille). Le droit `payments` n'est demandé qu'au moment de payer une commande de la boutique.
 
@@ -134,9 +133,7 @@ Voir `.env.example` (aucune valeur secrète). Aucune variable n'est lue par le f
 | `SESSION_SECRET` | prod | ≥ 32 caractères, signe les sessions |
 | `SUPABASE_URL` | prod | URL du projet Supabase |
 | `SUPABASE_SERVICE_ROLE_KEY` | prod | Clé service_role (serveur uniquement) |
-| `PI_NETWORK` | non | `mainnet` (défaut de ce dépôt) ou `testnet` |
 | `PI_API_BASE` | non | `https://api.minepi.com/v2` |
-| `PI_SANDBOX` | non | `true` pour le bac à sable Pi |
 | `PI_VALIDATION_KEY` | recommandé | Clé de vérification de domaine Pi |
 | `PI_API_KEY` | pour la boutique | Clé API serveur Pi (Developer Portal) : approuve et finalise les paiements de la boutique (`lib/piPayments.ts`). Sans elle, le paiement est refusé. Jamais dans Git ni dans les journaux |
 | `PI_MAX_PAYMENT` | non | Plafond par commande, en Pi. Si défini et > 0, toute commande dont le total le dépasse est refusée (« Montant maximal autorisé pendant la phase de test : X Pi. ») |
@@ -187,4 +184,4 @@ Un parcours complet a aussi été joué dans Chrome (viewport 390 px) en mode d�
 
 ## 10. Données de démonstration
 
-`supabase/optional/seed_demo_providers.sql` (Testnet seulement) et le mode démo en mémoire créent des prestataires **fictifs** (« … (démo) », comptes non connectables) et quelques réalisations tirées des visuels fournis. Aucun montant n'y figure.
+Le mode démo en mémoire créent des prestataires **fictifs** (« … (démo) », comptes non connectables) et quelques réalisations tirées des visuels fournis. Aucun montant n'y figure.

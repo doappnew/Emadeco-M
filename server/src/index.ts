@@ -12,7 +12,6 @@ async function main() {
     logger.info(`EMADECO démarré sur le port ${config.port}`, {
       env: config.env,
       store: store.kind,
-      pi_network: config.pi.network,
       demo_mode: config.demoMode,
     });
     startKeepAlive();

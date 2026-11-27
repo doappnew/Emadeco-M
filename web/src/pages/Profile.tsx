@@ -121,7 +121,6 @@ export default function Profile() {
       </button>
       <p className="muted small center">
         EMADECO — Excellence, professionnalisme, innovation et respect.
-        {config && <> Réseau Pi : {config.pi_network === 'mainnet' ? 'Mainnet' : 'Testnet'}.</>}
       </p>
     </>
   );

@@ -26,8 +26,7 @@ export function createApp(ctx: Ctx) {
 
   // En-têtes de sécurité (helmet) : OPTIONNELS, activés seulement avec STRICT_HEADERS=1.
   // Par défaut ils sont désactivés : sur une autre application, la connexion Pi échouait (« Authentication
-  // failed ») tant que helmet (CSP, COOP, CORP) était actif. Le SDK Pi est chargé depuis sdk.minepi.com ; Pi Browser (et le bac à sable
-  // Pi) peuvent embarquer l'application dans un cadre : frame-ancestors autorise les domaines Pi.
+  // failed ») tant que helmet (CSP, COOP, CORP) était actif. Le SDK Pi est chargé depuis sdk.minepi.com ; Pi Browser peut embarquer l'application dans un cadre : frame-ancestors autorise les domaines Pi.
   if (config.strictHeaders) {
     app.use(
       helmet({
@@ -84,7 +83,6 @@ export function createApp(ctx: Ctx) {
   api.get('/config', (_req, res) => {
     res.json({
       demo_mode: config.demoMode && ctx.store.kind === 'memory',
-      pi_network: config.pi.network,
       pi_sandbox: config.pi.sandbox,
     });
   });

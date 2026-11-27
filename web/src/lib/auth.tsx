@@ -64,7 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         setConfig(await api.get<AppConfig>('/config'));
       } catch {
-        setConfig({ demo_mode: false, pi_network: 'mainnet', pi_sandbox: false });
+        setConfig({ demo_mode: false, pi_sandbox: false });
       }
       await refresh();
       if (mounted.current) setReady(true);

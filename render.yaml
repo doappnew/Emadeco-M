@@ -16,12 +16,8 @@ services:
         value: production
       - key: SESSION_SECRET
         generateValue: true
-      - key: PI_NETWORK
-        value: mainnet
       - key: PI_API_BASE
         value: https://api.minepi.com/v2
-      - key: PI_SANDBOX
-        value: "false"
       - key: SUPABASE_URL
         sync: false            # à saisir dans le tableau de bord (jamais dans Git)
       - key: SUPABASE_SERVICE_ROLE_KEY

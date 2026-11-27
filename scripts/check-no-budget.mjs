@@ -3,7 +3,7 @@
  * Garde-fou « aucun budget dans les demandes de service » : échoue si le code des demandes, des prestataires,
  * de l'exploration, du profil ou le schéma des demandes contiennent un vocabulaire financier (budget, tarif,
  * prix, devis, montant…) ou un flux de paiement Pi.
- * Seule la BOUTIQUE (produits à prix de test en Pi, commandes, paiement) peut en contenir : elle est listée
+ * Seule la BOUTIQUE (produits à prix en Pi, commandes, paiement) peut en contenir : elle est listée
  * explicitement dans SHOP_FILES ci-dessous. Les tests sont exclus.
  */
 const SHOP_FILES = [

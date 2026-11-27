@@ -235,7 +235,7 @@ describe('RLS — écriture', () => {
 });
 
 describe('boutique — SQL', () => {
-  it('la base démarre sans produit : aucun prix d’essai en Mainnet (l’administrateur saisit les vrais prix)', async () => {
+  it('la base démarre sans produit (l’administrateur saisit les produits et les prix)', async () => {
     expect((await q('select count(*)::int n from products'))[0]!.n).toBe(0);
   });
   it('anonyme : voit les produits actifs, jamais les inactifs ni les commandes', async () => {
