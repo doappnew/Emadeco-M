@@ -187,4 +187,4 @@ Un parcours complet a aussi été joué dans Chrome (viewport 390 px) en mode d�
 
 ## 10. Données de démonstration
 
-`supabase/seed.sql` et le mode démo en mémoire créent des prestataires **fictifs** (« … (démo) », comptes non connectables) et quelques réalisations tirées des visuels fournis. Aucun montant n'y figure.
+`supabase/optional/seed_demo_providers.sql` (Testnet seulement) et le mode démo en mémoire créent des prestataires **fictifs** (« … (démo) », comptes non connectables) et quelques réalisations tirées des visuels fournis. Aucun montant n'y figure.
