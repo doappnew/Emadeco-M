@@ -11,6 +11,7 @@ import { attachUser } from './middleware.js';
 import { StoreError } from './store/types.js';
 import { adminRoutes } from './routes/admin.js';
 import { adminShopRoutes } from './routes/adminShop.js';
+import { adminQuoteRoutes, quoteRoutes } from './routes/quotes.js';
 import { shopRoutes } from './routes/shop.js';
 import { authRoutes } from './routes/auth.js';
 import { catalogRoutes } from './routes/catalog.js';
@@ -92,6 +93,8 @@ export function createApp(ctx: Ctx) {
   api.use(catalogRoutes(ctx));
   api.use('/provider', providerRoutes(ctx));
   api.use('/shop', shopRoutes(ctx));
+  api.use('/quotes', quoteRoutes(ctx));
+  api.use('/admin/quotes', adminQuoteRoutes(ctx));
   api.use('/admin/shop', adminShopRoutes(ctx));
   api.use('/admin', adminRoutes(ctx));
   api.use(meRoutes(ctx));

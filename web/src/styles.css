@@ -435,3 +435,4 @@ h1, h2, h3 { letter-spacing: -0.005em; }
 .login { text-align: center; }
 .login h1 { font-size: 2rem; margin-top: 10px; }
 .cat-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 16 / 7; }
+.svc-actions { display: flex; gap: 8px; flex-wrap: wrap; }

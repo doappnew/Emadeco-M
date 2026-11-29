@@ -7,6 +7,13 @@
  * explicitement dans SHOP_FILES ci-dessous. Les tests sont exclus.
  */
 const SHOP_FILES = [
+  'server/src/routes/quotes.ts',
+  'server/src/lib/quoteValidation.ts',
+  'supabase/migrations/0010_quotes.sql',
+  'web/src/lib/quotes.ts',
+  'web/src/pages/QuoteRequest.tsx',
+  'web/src/pages/Quotes.tsx',
+  'web/src/pages/admin/AdminQuotes.tsx',
   'server/src/routes/shop.ts',
   'server/src/routes/adminShop.ts',
   'server/src/lib/piPayments.ts',

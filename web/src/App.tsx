@@ -23,6 +23,7 @@ import Orders from './pages/shop/Orders';
 import ProductPage from './pages/shop/ProductPage';
 import Shop from './pages/shop/Shop';
 import Terms from './pages/Terms';
+import { quoteRoutes } from './pages/Quotes';
 
 // Espaces peu fréquents : chargés à la demande pour alléger le premier affichage (connexions mobiles lentes).
 const ProviderDashboard = lazy(() => import('./pages/provider/ProviderDashboard'));
@@ -56,6 +57,7 @@ export default function App() {
                 <Route path="boutique/:id/commande" element={<RequireAuth><Checkout /></RequireAuth>} />
                 <Route path="commandes" element={<RequireAuth><Orders /></RequireAuth>} />
                 <Route path="commandes/:id" element={<RequireAuth><OrderDetail /></RequireAuth>} />
+                {quoteRoutes}
                 <Route path="explorer" element={<RequireAuth><Explore /></RequireAuth>} />
                 <Route path="prestataire/:id" element={<RequireAuth><ProviderPage /></RequireAuth>} />
                 <Route path="connexion" element={<Login />} />

@@ -71,14 +71,14 @@ afterAll(async () => {
 });
 
 describe('schéma', () => {
-  it('toutes les migrations s’appliquent et créent les 13 tables prévues', async () => {
+  it('toutes les migrations s’appliquent et créent les 16 tables prévues', async () => {
     const t = (await q(`select tablename from pg_tables where schemaname='public' order by 1`)).map((r) => r.tablename);
     expect(t).toEqual(
-      ['admin_logs', 'favorites', 'notifications', 'portfolio_items', 'profiles', 'provider_profiles', 'reports', 'request_messages', 'service_categories', 'service_requests', 'services', 'products', 'orders'].sort(),
+      ['admin_logs', 'favorites', 'notifications', 'portfolio_items', 'profiles', 'provider_profiles', 'reports', 'request_messages', 'service_categories', 'service_requests', 'services', 'products', 'orders', 'quote_requests', 'quotes', 'quote_payments'].sort(),
     );
   });
   it('AUCUNE colonne financière hors boutique (demandes, prestataires, services : ni budget, ni tarif, ni devis…)', async () => {
-    const cols = await q(`select table_name, column_name from information_schema.columns where table_schema='public' and table_name not in ('products','orders')
+    const cols = await q(`select table_name, column_name from information_schema.columns where table_schema='public' and table_name not in ('products','orders','quote_requests','quotes','quote_payments')
       and column_name ~* '(budget|price|prix|tarif|amount|montant|cost|cout|coût|devis|estimat|fee|frais|currency|devise)'`);
     expect(cols).toEqual([]);
   });

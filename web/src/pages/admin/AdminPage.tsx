@@ -6,11 +6,13 @@ import { api, errorMessage } from '../../lib/api';
 import { formatDate, formatDateTime } from '../../lib/format';
 import { useAsync } from '../../lib/hooks';
 import type { Category, RequestStatus } from '../../lib/types';
+import AdminQuotes, { QUOTES_TAB_LABEL } from './AdminQuotes';
 import { AdminOrders, AdminProducts } from './AdminShop';
 
-type Tab = 'stats' | 'orders' | 'products' | 'providers' | 'portfolio' | 'users' | 'categories' | 'requests' | 'reports' | 'logs';
+type Tab = 'stats' | 'orders' | 'quotes' | 'products' | 'providers' | 'portfolio' | 'users' | 'categories' | 'requests' | 'reports' | 'logs';
 const TABS: [Tab, string][] = [
   ['stats', 'Statistiques'],
+  ['quotes', QUOTES_TAB_LABEL],
   ['orders', 'Commandes'],
   ['products', 'Produits'],
   ['providers', 'Prestataires'],
@@ -40,6 +42,7 @@ export default function AdminPage() {
         ))}
       </div>
       {tab === 'stats' && <Stats />}
+      {tab === 'quotes' && <AdminQuotes />}
       {tab === 'orders' && <AdminOrders />}
       {tab === 'products' && <AdminProducts />}
       {tab === 'providers' && <Providers />}

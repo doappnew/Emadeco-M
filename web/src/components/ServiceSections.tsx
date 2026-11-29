@@ -62,9 +62,14 @@ export function ServiceSections({ groups }: { groups: Group[] }) {
                     <small>{t('À partir de')}</small>
                     <b>π {p.price_pi.toLocaleString('fr-FR', { maximumFractionDigits: 4 })}</b>
                   </span>
-                  <Link to={`/boutique/${p.id}`} className="btn btn-primary btn-sm">
-                    {t('Commander')}
-                  </Link>
+                  <div className="svc-actions">
+                    <Link to={`/prestations/nouvelle?service=${p.id}`} className="btn btn-sm">
+                      {t('Demander un devis')}
+                    </Link>
+                    <Link to={`/boutique/${p.id}`} className="btn btn-primary btn-sm">
+                      {t('Commander')}
+                    </Link>
+                  </div>
                 </div>
               </article>
             ))}

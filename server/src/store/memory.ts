@@ -15,6 +15,9 @@ const TABLES: Table[] = [
   'admin_logs',
   'products',
   'orders',
+  'quote_requests',
+  'quotes',
+  'quote_payments',
 ];
 
 function matches(row: Row, q?: Query): boolean {

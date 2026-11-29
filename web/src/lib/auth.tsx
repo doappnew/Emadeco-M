@@ -107,7 +107,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const res = await api.post<{ token: string }>('/auth/pi', { accessToken });
       await finishLogin(res.token);
       // Paiement resté en suspens : le serveur le reprend ou l'ignore (sans bloquer la connexion).
-      for (const paymentId of incomplete) void api.post('/shop/payments/incomplete', { paymentId }).catch(() => undefined);
+      for (const paymentId of incomplete) void api.post('/shop/payments/incomplete', { paymentId }).catch(() => api.post('/quotes/payments/incomplete', { paymentId }).catch(() => undefined));
     } catch (e) {
       throw new Error(errorMessage(e));
     }

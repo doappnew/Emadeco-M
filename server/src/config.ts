@@ -25,6 +25,7 @@ const envSchema = z.object({
   WEB_DIR: z.string().optional(),
   STRICT_HEADERS: z.string().optional(),
   PI_MAX_PAYMENT: z.string().optional(),
+  QUOTE_FEE_PI: z.string().optional(),
 });
 
 export interface Config {
@@ -33,6 +34,7 @@ export interface Config {
   sessionSecret: string;
   supabase: { url: string; serviceKey: string } | null;
   pi: { apiBase: string; apiKey: string | null; validationKey: string | null; sandbox: boolean; maxPayment: number | null };
+  quoteFeePi: number;
   adminUsernames: string[];
   /** Connexion de démonstration (jamais active en production). */
   demoMode: boolean;
@@ -83,6 +85,7 @@ export function loadConfig(rawEnv: NodeJS.ProcessEnv = process.env): Config {
       // Plafond par commande, en Pi (phase de test). Absent, invalide ou ≤ 0 : aucun plafond.
       maxPayment: Number.isFinite(Number(e.PI_MAX_PAYMENT)) && Number(e.PI_MAX_PAYMENT) > 0 ? Number(e.PI_MAX_PAYMENT) : null,
     },
+    quoteFeePi: Number.isFinite(Number(e.QUOTE_FEE_PI)) && Number(e.QUOTE_FEE_PI) >= 0 && e.QUOTE_FEE_PI !== undefined && e.QUOTE_FEE_PI !== '' ? Math.round(Number(e.QUOTE_FEE_PI) * 10000) / 10000 : 0.5,
     adminUsernames: csv(e.ADMIN_PI_USERNAMES),
     demoMode,
     strictHeaders: e.STRICT_HEADERS === '1',

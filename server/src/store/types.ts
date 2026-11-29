@@ -13,7 +13,10 @@ export type Table =
   | 'reports'
   | 'admin_logs'
   | 'products'
-  | 'orders';
+  | 'orders'
+  | 'quote_requests'
+  | 'quotes'
+  | 'quote_payments';
 
 export interface Query {
   eq?: Record<string, unknown>;
