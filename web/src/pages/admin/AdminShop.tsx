@@ -6,7 +6,7 @@ import { useAsync } from '../../lib/hooks';
 import { formatPi, ORDER_TONE, type Order, type OrderStatus, type Product } from '../../lib/shop';
 
 const PRESETS = [
-  ...Array.from({ length: 13 }, (_, i) => `/img/shop/u${String(i + 1).padStart(2, '0')}.webp`),
+  ...Array.from({ length: 39 }, (_, i) => `/img/shop/u${String(i + 1).padStart(2, '0')}.webp`),
   ...Array.from({ length: 28 }, (_, i) => `/img/shop/p${String(i + 1).padStart(2, '0')}.webp`),
 ];
 
@@ -176,7 +176,7 @@ function ProductForm({ cats, product, onClose }: { cats: CatalogData['categories
           <option value="">— Choisir —</option>
           {PRESETS.map((p, i) => (
             <option key={p} value={p}>
-              {p.includes('/u') ? `Mes photos ${i + 1}` : `Photo ${i - 12}`}
+              {p.includes('/u') ? `Mes photos ${i + 1}` : `Photo ${i - 38}`}
             </option>
           ))}
         </select>
