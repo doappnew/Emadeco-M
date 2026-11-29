@@ -9,7 +9,7 @@ import { norm } from '../../lib/format';
 import { ProductCard } from './ProductCard';
 import { useT } from '../../lib/i18n';
 
-/** Boutique : produits classés catégorie par catégorie. */
+/** Services : classés catégorie par catégorie, chacun avec son bouton « Demander un devis ». */
 export default function Shop() {
   const { t } = useT();
   const [params, setParams] = useSearchParams();
@@ -34,11 +34,11 @@ export default function Shop() {
 
   return (
     <>
-      <h1 className="page-title">{t('Boutique')}</h1>
-      <p className="muted">Tous les prix sont en Pi.</p>
+      <h1 className="page-title">{t('Nos services')}</h1>
+      <p className="muted">{t('Choisissez un service et demandez votre devis.')}</p>
       <label className="search search-light">
         <Search size={18} aria-hidden />
-        <input value={q} onChange={(e) => set('q', e.target.value)} placeholder={t('Rechercher un produit')} aria-label={t('Rechercher un produit')} maxLength={80} />
+        <input value={q} onChange={(e) => set('q', e.target.value)} placeholder={t('Rechercher un service')} aria-label={t('Rechercher un service')} maxLength={80} />
       </label>
 
       {loading && !data && <Spinner />}
@@ -57,7 +57,7 @@ export default function Shop() {
             ))}
           </div>
 
-          {groups.length === 0 && <EmptyState title={t('Aucun produit trouvé')} text={t('Essayez une autre catégorie ou un autre mot.')} />}
+          {groups.length === 0 && <EmptyState title={t('Aucun service trouvé')} text={t('Essayez une autre catégorie ou un autre mot.')} />}
 
           {groups.map(({ category, products }) => (
             <section key={category.id} aria-label={category.name}>

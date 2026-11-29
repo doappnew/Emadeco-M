@@ -22,7 +22,7 @@ export default function ProductPage() {
     <>
       <div className="cover">
         <Img src={p.image_url} alt={p.title} />
-        <Link to="/boutique" className="icon-btn dark cover-back" aria-label={t('Retour à la boutique')}>
+        <Link to="/boutique" className="icon-btn dark cover-back" aria-label={t('Retour aux services')}>
           <ArrowLeft size={22} />
         </Link>
       </div>
@@ -44,7 +44,10 @@ export default function ProductPage() {
         <span className="muted">{t('Total : {total}', { total: formatPi(Math.round(p.price_pi * qty * 10000) / 10000) })}</span>
       </div>
 
-      <button className="btn btn-primary btn-block" onClick={() => nav(`/boutique/${p.id}/commande?qty=${qty}`)}>
+      <Link to={`/prestations/nouvelle?service=${p.id}`} className="btn btn-primary btn-block">
+        {t('Demander un devis')}
+      </Link>
+      <button className="btn btn-block" onClick={() => nav(`/boutique/${p.id}/commande?qty=${qty}`)}>
         <ShoppingBag size={18} aria-hidden /> {t('Acheter')}
       </button>
     </>

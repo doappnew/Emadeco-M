@@ -1,15 +1,32 @@
 import { Link } from 'react-router-dom';
 import { Img } from '../../components/ui';
+import { useT } from '../../lib/i18n';
 import { formatPi, type Product } from '../../lib/shop';
 
+/** Carte d'un service : photo, explication courte, « À partir de » et bouton pour demander un devis. */
 export function ProductCard({ p, compact }: { p: Product; compact?: boolean }) {
+  const { t } = useT();
   return (
-    <Link to={`/boutique/${p.id}`} className={`prod-card ${compact ? 'prod-card-compact' : ''}`}>
-      <Img src={p.image_url} alt={p.title} className="prod-img" />
+    <article className={`prod-card svc-tile ${compact ? 'prod-card-compact' : ''}`}>
+      <Link to={`/boutique/${p.id}`} aria-label={p.title}>
+        <Img src={p.image_url} alt={p.title} className="prod-img" />
+      </Link>
       <div className="prod-body">
         <strong>{p.title}</strong>
-        <span className="prod-price">{formatPi(p.price_pi)}</span>
+        {!compact && p.description && <p className="svc-desc">{p.description}</p>}
+        <span className="svc-price">
+          <small>{t('À partir de')}</small>
+          <b>{formatPi(p.price_pi)}</b>
+        </span>
+        <Link to={`/prestations/nouvelle?service=${p.id}`} className="btn btn-primary btn-sm btn-block">
+          {t('Demander un devis')}
+        </Link>
+        {!compact && (
+          <Link to={`/boutique/${p.id}`} className="svc-more">
+            {t('Détails')}
+          </Link>
+        )}
       </div>
-    </Link>
+    </article>
   );
 }

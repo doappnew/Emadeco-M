@@ -1,5 +1,14 @@
 /** Traductions anglaises. La clé est le texte français tel qu'il apparaît dans l'interface. */
 export const EN: Record<string, string> = {
+  "Quel service ?": "Which service?",
+  "Tous les services": "All services",
+  "Services": "Services",
+  "Nos services": "Our services",
+  "Rechercher un service": "Search a service",
+  "Aucun service trouvé": "No service found",
+  "Choisissez un service et demandez votre devis.": "Choose a service and request your quote.",
+  "Détails": "Details",
+  "Retour aux services": "Back to services",
   // Navigation
   'Accueil': 'Home',
   'Boutique': 'Shop',

@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 
-const SLIDES = Array.from({ length: 10 }, (_, i) => `/img/shop/u${String(i + 1).padStart(2, '0')}.webp`);
+const SLIDES = [15, 18, 23, 24, 26, 30, 31, 33, 35, 16].map((n) => `/img/shop/u${n}.webp`);
 const EVERY_MS = 2000;
 
 /** En-tête de l'accueil : photos qui défilent toutes les 2 secondes en fondu. */

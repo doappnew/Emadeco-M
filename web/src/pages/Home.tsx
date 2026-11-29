@@ -61,7 +61,7 @@ export default function Home() {
             }}
           >
             <Search size={18} aria-hidden />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Quel produit ?')} aria-label={t('Rechercher un produit')} maxLength={80} />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Quel service ?')} aria-label={t('Rechercher un service')} maxLength={80} />
             <button className="btn btn-gold btn-sm" type="submit">
               {t('Chercher')}
             </button>
@@ -120,7 +120,7 @@ function HomeContent() {
 
       {data && shop.data && shop.data.products.length > 0 && (
         <>
-          <SectionTitle action={<Link to="/boutique">{t('Toute la boutique')}</Link>}>{t('Nos catégories')}</SectionTitle>
+          <SectionTitle action={<Link to="/boutique">{t('Tous les services')}</Link>}>{t('Nos catégories')}</SectionTitle>
           <CategoryJump groups={groupByCategory(shop.data.products, data.categories)} />
           <ServiceSections groups={groupByCategory(shop.data.products, data.categories)} />
         </>

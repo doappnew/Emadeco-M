@@ -44,7 +44,7 @@ export default function Splash() {
   if (phase === 'gone') return null;
   return (
     <div className={`splash ${phase === 'fade' ? 'splash-out' : ''}`} role="status" aria-label="Bienvenue · Welcome">
-      <img className="splash-bg" src="/img/shop/u06.webp" alt="" />
+      <img className="splash-bg" src="/img/shop/u35.webp" alt="" />
       <div className="splash-shade" />
       <div className="splash-body">
         <img className="splash-logo" src="/img/logo.webp" alt="EMADECO Événements" />
