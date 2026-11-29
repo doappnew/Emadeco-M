@@ -5,6 +5,7 @@ import { Field, SectionTitle, useToast } from '../components/ui';
 import { api, errorMessage } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { initials } from '../lib/format';
+import { useT } from '../lib/i18n';
 
 const PROVIDER_STATUS: Record<string, string> = {
   pending: 'En cours de validation',
@@ -14,6 +15,7 @@ const PROVIDER_STATUS: Record<string, string> = {
 };
 
 export default function Profile() {
+  const { t, lang, setLang } = useT();
   const { user, provider, logout, refresh, config } = useAuth();
   const { toast } = useToast();
   const [name, setName] = useState(user?.display_name ?? '');
@@ -26,7 +28,7 @@ export default function Profile() {
     try {
       await api.patch('/me', { display_name: name.trim(), city: city.trim() });
       await refresh();
-      toast('Profil enregistré.');
+      toast(t('Profil enregistré.'));
     } catch (e) {
       toast(errorMessage(e), 'error');
     } finally {
@@ -44,83 +46,93 @@ export default function Profile() {
         <div>
           <h1 className="page-title tight">{shown}</h1>
           <p className="muted">@{user.pi_username}</p>
-          <span className="badge badge-info">{user.role === 'admin' ? 'Administrateur' : user.role === 'provider' ? 'Prestataire' : 'Client'}</span>
+          <span className="badge badge-info">{t(user.role === 'admin' ? 'Administrateur' : user.role === 'provider' ? 'Prestataire' : 'Client')}</span>
         </div>
       </div>
 
       <ul className="menu">
         <li>
           <Link to="/commandes">
-            <Package size={20} aria-hidden /> Mes commandes
+            <Package size={20} aria-hidden /> {t('Mes commandes')}
           </Link>
         </li>
         <li>
           <Link to="/demandes">
-            <FileText size={20} aria-hidden /> Mes demandes aux prestataires
+            <FileText size={20} aria-hidden /> {t('Mes demandes aux prestataires')}
           </Link>
         </li>
         <li>
           <Link to="/favoris">
-            <Heart size={20} aria-hidden /> Mes favoris
+            <Heart size={20} aria-hidden /> {t('Mes favoris')}
           </Link>
         </li>
         <li>
           <Link to="/notifications">
-            <Bell size={20} aria-hidden /> Notifications
+            <Bell size={20} aria-hidden /> {t('Notifications')}
           </Link>
         </li>
         {user.role === 'provider' && (
           <li>
             <Link to="/espace-prestataire">
-              <Store size={20} aria-hidden /> Espace prestataire
-              {provider && <span className="badge badge-muted">{PROVIDER_STATUS[provider.status]}</span>}
+              <Store size={20} aria-hidden /> {t('Espace prestataire')}
+              {provider && <span className="badge badge-muted">{t(PROVIDER_STATUS[provider.status] ?? '')}</span>}
             </Link>
           </li>
         )}
         {user.role === 'client' && (
           <li>
             <Link to="/devenir-prestataire">
-              <Store size={20} aria-hidden /> Devenir prestataire
+              <Store size={20} aria-hidden /> {t('Devenir prestataire')}
             </Link>
           </li>
         )}
         <li>
           <Link to="/confidentialite">
-            <Shield size={20} aria-hidden /> Politique de confidentialité
+            <Shield size={20} aria-hidden /> {t('Politique de confidentialité')}
           </Link>
         </li>
         <li>
           <Link to="/conditions">
-            <FileText size={20} aria-hidden /> Conditions d’utilisation
+            <FileText size={20} aria-hidden /> {t('Conditions d’utilisation')}
           </Link>
         </li>
         {user.role === 'admin' && (
           <li>
             <Link to="/admin">
-              <Shield size={20} aria-hidden /> Administration
+              <Shield size={20} aria-hidden /> {t('Administration')}
             </Link>
           </li>
         )}
       </ul>
 
-      <SectionTitle>Mes informations</SectionTitle>
+      <SectionTitle>{t('Langue')}</SectionTitle>
+      <div className="lang-switch" role="group" aria-label={t('Langue')}>
+        <button type="button" className={`chip ${lang === 'fr' ? 'chip-active' : ''}`} onClick={() => setLang('fr')}>
+          Français
+        </button>
+        <button type="button" className={`chip ${lang === 'en' ? 'chip-active' : ''}`} onClick={() => setLang('en')}>
+          English
+        </button>
+      </div>
+
+      <SectionTitle>{t('Mes informations')}</SectionTitle>
       <div className="form">
-        <Field label="Nom affiché">
+        <Field label={t('Nom affiché')}>
           <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder={user.pi_username} />
         </Field>
-        <Field label="Ville">
+        <Field label={t('Ville')}>
           <input value={city} onChange={(e) => setCity(e.target.value)} maxLength={80} />
         </Field>
         <button className="btn btn-primary" onClick={save} disabled={busy}>
-          Enregistrer
+          {t('Enregistrer')}
         </button>
       </div>
 
       <button className="btn btn-outline btn-block logout" onClick={logout}>
-        <LogOut size={18} aria-hidden /> Se déconnecter
+        <LogOut size={18} aria-hidden /> {t('Se déconnecter')}
       </button>
       <p className="muted small center">
-        EMADECO — Excellence, professionnalisme, innovation et respect.
+        {t('EMADECO — Excellence, professionnalisme, innovation et respect.')}
       </p>
     </>
   );

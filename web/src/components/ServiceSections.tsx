@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Img } from './ui';
-import { formatPi, type Product } from '../lib/shop';
+import type { Product } from '../lib/shop';
 import type { Category } from '../lib/types';
+import { useT } from '../lib/i18n';
 
 interface Group {
   slug: string;
@@ -44,6 +45,7 @@ export function CategoryJump({ groups }: { groups: Group[] }) {
 
 /** Une section par catégorie : titre à barre dorée, puis cartes verticales (photo, nom, description, prix, bouton). */
 export function ServiceSections({ groups }: { groups: Group[] }) {
+  const { t } = useT();
   return (
     <>
       {groups.map((g) => (
@@ -56,9 +58,12 @@ export function ServiceSections({ groups }: { groups: Group[] }) {
                 <strong>{p.title}</strong>
                 {p.description && <p className="svc-desc">{p.description}</p>}
                 <div className="svc-foot">
-                  <span className="svc-price">{formatPi(p.price_pi)}</span>
+                  <span className="svc-price">
+                    <small>{t('À partir de')}</small>
+                    <b>π {p.price_pi.toLocaleString('fr-FR', { maximumFractionDigits: 4 })}</b>
+                  </span>
                   <Link to={`/boutique/${p.id}`} className="btn btn-primary btn-sm">
-                    Commander
+                    {t('Commander')}
                   </Link>
                 </div>
               </article>

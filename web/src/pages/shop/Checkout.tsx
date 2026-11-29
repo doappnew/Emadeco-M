@@ -6,11 +6,13 @@ import { api, errorMessage } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { useAsync } from '../../lib/hooks';
 import { formatPi, payOrder, PROVINCES, type Delivery, type Order, type Product } from '../../lib/shop';
+import { useT } from '../../lib/i18n';
 
 const EMPTY: Delivery = { recipient_name: '', phone: '', apartment: '', street_number: '', street_name: '', city: '', province: 'QC', postal_code: '', notes: '' };
 
 /** Commande : informations de livraison d'abord, paiement Pi ensuite. */
 export default function Checkout() {
+  const { t } = useT();
   const { id } = useParams();
   const [params] = useSearchParams();
   const nav = useNavigate();
@@ -41,13 +43,13 @@ export default function Checkout() {
       };
       order = (await api.post<{ order: Order }>('/shop/orders', body)).order;
       const result = await payOrder(order, config?.pi_sandbox ?? false);
-      if (result === 'paid') toast('Paiement reçu. Merci !');
-      else toast('Paiement annulé. Vous pouvez le reprendre depuis votre commande.', 'error');
+      if (result === 'paid') toast(t('Paiement reçu. Merci !'));
+      else toast(t('Paiement annulé. Vous pouvez le reprendre depuis votre commande.'), 'error');
       nav(`/commandes/${order.id}`, { replace: true });
     } catch (ex) {
       const msg = ex instanceof Error && !('status' in ex) ? ex.message : errorMessage(ex);
       if (order) {
-        toast(`Paiement non terminé : ${msg}`, 'error');
+        toast(t('Paiement non terminé : {msg}', { msg }), 'error');
         nav(`/commandes/${order.id}`, { replace: true });
       } else setErr(msg);
     } finally {
@@ -58,10 +60,10 @@ export default function Checkout() {
   return (
     <>
       <div className="form-head">
-        <Link to={`/boutique/${p.id}`} className="icon-btn dark" aria-label="Retour au produit">
+        <Link to={`/boutique/${p.id}`} className="icon-btn dark" aria-label={t('Retour au produit')}>
           <ArrowLeft size={22} />
         </Link>
-        <h1 className="page-title tight">Ma commande</h1>
+        <h1 className="page-title tight">{t('Ma commande')}</h1>
       </div>
 
       <div className="order-line">
@@ -76,26 +78,26 @@ export default function Checkout() {
       </div>
 
       <form className="form" onSubmit={submit}>
-        <h2>Informations de livraison</h2>
-        <Field label="Nom et prénom du destinataire *">
+        <h2>{t('Informations de livraison')}</h2>
+        <Field label={t('Nom et prénom du destinataire *')}>
           <input value={f.recipient_name} onChange={on('recipient_name')} required minLength={2} maxLength={80} autoComplete="name" />
         </Field>
-        <Field label="Téléphone *" hint="Pour vous joindre à la livraison.">
+        <Field label={t('Téléphone *')} hint={t('Pour vous joindre à la livraison.')}>
           <input value={f.phone} onChange={on('phone')} required inputMode="tel" pattern="[+0-9 ()\-]{6,30}" maxLength={30} autoComplete="tel" />
         </Field>
-        <Field label="Appartement / bureau" hint="Facultatif (exemple : 204).">
+        <Field label={t('Appartement / bureau')} hint={t('Facultatif (exemple : 204).')}>
           <input value={f.apartment} onChange={on('apartment')} maxLength={20} autoComplete="address-line2" />
         </Field>
-        <Field label="Numéro civique *">
+        <Field label={t('Numéro civique *')}>
           <input value={f.street_number} onChange={on('street_number')} required maxLength={12} autoComplete="address-line1" />
         </Field>
-        <Field label="Rue *" hint="Exemple : rue Sainte-Catherine Est">
+        <Field label={t('Rue *')} hint={t('Exemple : rue Sainte-Catherine Est')}>
           <input value={f.street_name} onChange={on('street_name')} required minLength={2} maxLength={120} />
         </Field>
-        <Field label="Ville *">
+        <Field label={t('Ville *')}>
           <input value={f.city} onChange={on('city')} required minLength={2} maxLength={80} autoComplete="address-level2" />
         </Field>
-        <Field label="Province ou territoire *">
+        <Field label={t('Province ou territoire *')}>
           <select value={f.province} onChange={on('province')} required autoComplete="address-level1">
             {PROVINCES.map((p) => (
               <option key={p.code} value={p.code}>
@@ -104,10 +106,10 @@ export default function Checkout() {
             ))}
           </select>
         </Field>
-        <Field label="Code postal *" hint="Exemple : H2X 1Y4">
+        <Field label={t('Code postal *')} hint={t('Exemple : H2X 1Y4')}>
           <input value={f.postal_code} onChange={on('postal_code')} required maxLength={7} pattern="[A-Za-z][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]" autoComplete="postal-code" />
         </Field>
-        <Field label="Précisions pour l’administrateur">
+        <Field label={t('Précisions pour l’administrateur')}>
           <textarea value={f.notes} onChange={on('notes')} maxLength={500} rows={2} />
         </Field>
 
@@ -117,9 +119,9 @@ export default function Checkout() {
           </p>
         )}
         <button className="btn btn-primary btn-block" type="submit" disabled={busy}>
-          {busy ? 'Paiement en cours…' : `Payer ${formatPi(total)} avec Pi`}
+          {busy ? t('Paiement en cours…') : t('Payer {total} avec Pi', { total: formatPi(total) })}
         </button>
-        <p className="muted small">Paiement en Pi, à effectuer dans Pi Browser. Le montant est vérifié par le serveur.</p>
+        <p className="muted small">{t('Paiement en Pi, à effectuer dans Pi Browser. Le montant est vérifié par le serveur.')}</p>
       </form>
     </>
   );

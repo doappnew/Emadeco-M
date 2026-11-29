@@ -11,6 +11,7 @@ import { useAsync } from '../lib/hooks';
 import { type Product } from '../lib/shop';
 import type { Category, PortfolioItem, ProviderCardData } from '../lib/types';
 import { CategoryJump, groupByCategory, ServiceSections } from '../components/ServiceSections';
+import { useT } from '../lib/i18n';
 
 interface HomeData {
   categories: Category[];
@@ -26,6 +27,7 @@ const VALUES = [
 ];
 
 export default function Home() {
+  const { t } = useT();
   const { ready, user, config, loginWithPi } = useAuth();
   const nav = useNavigate();
   const [q, setQ] = useState('');
@@ -47,8 +49,8 @@ export default function Home() {
   return (
     <>
       <HeroCarousel>
-        <h1>Vos événements, notre passion</h1>
-        <p>Des ambiances qui marquent les esprits et subliment vos moments.</p>
+        <h1>{t('Vos événements, notre passion')}</h1>
+        <p>{t('Des ambiances qui marquent les esprits et subliment vos moments.')}</p>
         {!ready ? null : user ? (
           <form
             className="search"
@@ -59,17 +61,17 @@ export default function Home() {
             }}
           >
             <Search size={18} aria-hidden />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Quel produit ?" aria-label="Rechercher un produit" maxLength={80} />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Quel produit ?')} aria-label={t('Rechercher un produit')} maxLength={80} />
             <button className="btn btn-gold btn-sm" type="submit">
-              Chercher
+              {t('Chercher')}
             </button>
           </form>
         ) : (
           <div className="hero-login">
             <button className="btn btn-gold btn-block btn-lg" disabled={busy} onClick={login}>
-              <KeyRound size={20} aria-hidden /> {busy ? 'Connexion en cours…' : 'Se connecter avec Pi'}
+              <KeyRound size={20} aria-hidden /> {busy ? t('Connexion en cours…') : t('Se connecter avec Pi')}
             </button>
-            <p className="hero-hint">Connexion obligatoire pour accéder à la boutique et à toutes les sections.</p>
+            <p className="hero-hint">{t('Connexion obligatoire pour accéder à la boutique et à toutes les sections.')}</p>
             {error && (
               <p className="notice notice-error" role="alert">
                 {error}
@@ -87,18 +89,18 @@ export default function Home() {
       {!ready && <Spinner />}
       {ready && user && <HomeContent />}
 
-      <SectionTitle>Nos engagements</SectionTitle>
+      <SectionTitle>{t('Nos engagements')}</SectionTitle>
       <ul className="values">
         {VALUES.map(({ icon: Icon, title, text }) => (
           <li key={title}>
             <Icon size={22} aria-hidden />
-            <strong>{title}</strong>
-            <span>{text}</span>
+            <strong>{t(title)}</strong>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>
       <p className="legal-link">
-        <Link to="/confidentialite">Politique de confidentialité</Link> · <Link to="/conditions">Conditions d’utilisation</Link>
+        <Link to="/confidentialite">{t('Politique de confidentialité')}</Link> · <Link to="/conditions">{t('Conditions d’utilisation')}</Link>
       </p>
     </>
   );
@@ -106,6 +108,7 @@ export default function Home() {
 
 /** Contenu réservé aux pionniers connectés. */
 function HomeContent() {
+  const { t } = useT();
   const home = useAsync(() => api.get<HomeData>('/home'), []);
   const shop = useAsync(() => api.get<{ products: Product[] }>('/shop/products'), []);
   const { data, loading, error, reload } = home;
@@ -117,7 +120,7 @@ function HomeContent() {
 
       {data && shop.data && shop.data.products.length > 0 && (
         <>
-          <SectionTitle action={<Link to="/boutique">Toute la boutique</Link>}>Nos catégories</SectionTitle>
+          <SectionTitle action={<Link to="/boutique">{t('Toute la boutique')}</Link>}>{t('Nos catégories')}</SectionTitle>
           <CategoryJump groups={groupByCategory(shop.data.products, data.categories)} />
           <ServiceSections groups={groupByCategory(shop.data.products, data.categories)} />
         </>
@@ -127,14 +130,14 @@ function HomeContent() {
         <>
           {data.featured.length > 0 && (
             <>
-              <SectionTitle action={<Link to="/explorer?tab=works">Tout voir</Link>}>Réalisations à la une</SectionTitle>
+              <SectionTitle action={<Link to="/explorer?tab=works">{t('Tout voir')}</Link>}>{t('Réalisations à la une')}</SectionTitle>
               <PortfolioGrid items={data.featured.slice(0, 6)} showProvider />
             </>
           )}
 
           {data.providers.length > 0 && (
             <>
-              <SectionTitle action={<Link to="/explorer">Tous les prestataires</Link>}>Prestataires recommandés</SectionTitle>
+              <SectionTitle action={<Link to="/explorer">{t('Tous les prestataires')}</Link>}>{t('Prestataires recommandés')}</SectionTitle>
               <div className="stack">
                 {data.providers.slice(0, 4).map((p) => (
                   <ProviderCard key={p.id} p={p} />

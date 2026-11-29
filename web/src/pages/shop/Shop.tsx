@@ -7,9 +7,11 @@ import { useAsync } from '../../lib/hooks';
 import { groupByCategory, type Product, type ShopCategory } from '../../lib/shop';
 import { norm } from '../../lib/format';
 import { ProductCard } from './ProductCard';
+import { useT } from '../../lib/i18n';
 
 /** Boutique : produits classés catégorie par catégorie. */
 export default function Shop() {
+  const { t } = useT();
   const [params, setParams] = useSearchParams();
   const cat = params.get('category') ?? '';
   const q = params.get('q') ?? '';
@@ -32,11 +34,11 @@ export default function Shop() {
 
   return (
     <>
-      <h1 className="page-title">Boutique</h1>
+      <h1 className="page-title">{t('Boutique')}</h1>
       <p className="muted">Tous les prix sont en Pi.</p>
       <label className="search search-light">
         <Search size={18} aria-hidden />
-        <input value={q} onChange={(e) => set('q', e.target.value)} placeholder="Rechercher un produit" aria-label="Rechercher un produit" maxLength={80} />
+        <input value={q} onChange={(e) => set('q', e.target.value)} placeholder={t('Rechercher un produit')} aria-label={t('Rechercher un produit')} maxLength={80} />
       </label>
 
       {loading && !data && <Spinner />}
@@ -44,9 +46,9 @@ export default function Shop() {
 
       {data && (
         <>
-          <div className="chips-row" role="group" aria-label="Catégories">
+          <div className="chips-row" role="group" aria-label={t('Catégories')}>
             <Chip active={!cat} onClick={() => set('category', '')}>
-              Tout
+              {t('Tout')}
             </Chip>
             {data.categories.map((c) => (
               <Chip key={c.id} active={cat === c.slug} onClick={() => set('category', c.slug)}>
@@ -55,7 +57,7 @@ export default function Shop() {
             ))}
           </div>
 
-          {groups.length === 0 && <EmptyState title="Aucun produit trouvé" text="Essayez une autre catégorie ou un autre mot." />}
+          {groups.length === 0 && <EmptyState title={t('Aucun produit trouvé')} text={t('Essayez une autre catégorie ou un autre mot.')} />}
 
           {groups.map(({ category, products }) => (
             <section key={category.id} aria-label={category.name}>

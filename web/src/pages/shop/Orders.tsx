@@ -5,16 +5,18 @@ import { api } from '../../lib/api';
 import { formatDate } from '../../lib/format';
 import { useAsync } from '../../lib/hooks';
 import { formatPi, ORDER_TONE, type Order } from '../../lib/shop';
+import { useT } from '../../lib/i18n';
 
 export default function Orders() {
+  const { t } = useT();
   const { data, loading, error, reload } = useAsync(() => api.get<{ orders: Order[] }>('/shop/orders'), []);
   return (
     <>
-      <h1 className="page-title">Mes commandes</h1>
+      <h1 className="page-title">{t('Mes commandes')}</h1>
       {loading && !data && <Spinner />}
       {error && <ErrorState message={error} onRetry={reload} />}
       {data && data.orders.length === 0 && (
-        <EmptyState title="Aucune commande" text="Vos achats apparaîtront ici." action={<Link to="/boutique" className="btn btn-primary">Voir la boutique</Link>} />
+        <EmptyState title={t('Aucune commande')} text={t('Vos achats apparaîtront ici.')} action={<Link to="/boutique" className="btn btn-primary">{t('Voir la boutique')}</Link>} />
       )}
       {data && data.orders.length > 0 && (
         <ul className="list">
@@ -29,7 +31,7 @@ export default function Orders() {
                   <p className="muted">
                     {o.quantity} × · {formatPi(o.total_pi)} · {formatDate(o.created_at)}
                   </p>
-                  <span className={`badge badge-${ORDER_TONE[o.status]}`}>{o.status_label}</span>
+                  <span className={`badge badge-${ORDER_TONE[o.status]}`}>{t(o.status_label)}</span>
                 </div>
                 <ChevronRight className="req-chev" size={20} aria-hidden />
               </Link>

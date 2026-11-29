@@ -4,11 +4,13 @@ import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { Logo } from '../components/Layout';
 import { Spinner } from '../components/ui';
 import { useAuth } from '../lib/auth';
+import { useT } from '../lib/i18n';
 
 /** Redirection sûre : uniquement des chemins internes. */
 const safeNext = (n: string | null) => (n && n.startsWith('/') && !n.startsWith('//') && !n.includes('\\') ? n : '/');
 
 export default function Login() {
+  const { t } = useT();
   const { ready, user, config, loginWithPi, loginDemo } = useAuth();
   const [params] = useSearchParams();
   const nav = useNavigate();
@@ -35,11 +37,11 @@ export default function Login() {
   return (
     <div className="login">
       <Logo />
-      <h1>Bienvenue</h1>
-      <p>Connectez-vous pour accéder à la boutique, passer vos commandes et suivre vos échanges.</p>
+      <h1>{t('Bienvenue')}</h1>
+      <p>{t('Connectez-vous pour accéder à la boutique, passer vos commandes et suivre vos échanges.')}</p>
 
       <button className="btn btn-primary btn-block" disabled={busy} onClick={() => run(loginWithPi)}>
-        <KeyRound size={18} aria-hidden /> {busy ? 'Connexion en cours…' : 'Se connecter avec Pi'}
+        <KeyRound size={18} aria-hidden /> {busy ? t('Connexion en cours…') : t('Se connecter avec Pi')}
       </button>
       <p className="muted small">
         La connexion Pi fonctionne dans <strong>Pi Browser</strong>. EMADECO ne vous demande jamais votre phrase secrète Pi.

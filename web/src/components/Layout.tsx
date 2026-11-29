@@ -1,6 +1,7 @@
 import { Bell, Compass, Home, Package, Store, User } from 'lucide-react';
 import { NavLink, Outlet, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
+import { useT } from '../lib/i18n';
 
 const TABS = [
   { to: '/', label: 'Accueil', icon: Home, end: true },
@@ -16,6 +17,7 @@ export function Logo({ small }: { small?: boolean }) {
 
 /** Coque de l'application : en-tête, contenu, navigation mobile à cinq onglets. */
 export default function Layout() {
+  const { t } = useT();
   const { ready, user, unread, config } = useAuth();
   const { pathname } = useLocation();
   // Pas de navigation tant que le pionnier n'est pas connecté : la connexion vient d'abord.
@@ -29,9 +31,14 @@ export default function Layout() {
         </div>
       )}
       <header className="topbar">
-        <Link to="/" aria-label="Accueil EMADECO">
+        <Link to="/" aria-label={t('Accueil EMADECO')}>
           <Logo small />
         </Link>
+        {user && (
+          <Link to="/profil" className="user-pill" aria-label={t('Profil')}>
+            <span aria-hidden>π</span> {user.pi_username}
+          </Link>
+        )}
         {user && (
           <Link to="/notifications" className="icon-btn" aria-label={`Notifications${unread ? `, ${unread} non lues` : ''}`}>
             <Bell size={22} />
@@ -43,11 +50,11 @@ export default function Layout() {
         <Outlet />
       </main>
       {!hideNav && (
-        <nav className="tabbar" aria-label="Navigation principale">
+        <nav className="tabbar" aria-label={t('Navigation principale')}>
           {TABS.map(({ to, label, icon: Icon, end }) => (
             <NavLink key={to} to={to} end={end} className={({ isActive }) => `tab ${isActive ? 'tab-active' : ''}`}>
               <Icon size={22} aria-hidden />
-              <span>{label}</span>
+              <span>{t(label)}</span>
             </NavLink>
           ))}
         </nav>
