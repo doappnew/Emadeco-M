@@ -1,17 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react';
 
-const SLIDES = [
-  '/img/shop/p08.webp',
-  '/img/shop/p13.webp',
-  '/img/shop/p07.webp',
-  '/img/shop/p02.webp',
-  '/img/shop/p12.webp',
-  '/img/shop/p06.webp',
-  '/img/shop/p05.webp',
-];
-const EVERY_MS = 3000;
+const SLIDES = Array.from({ length: 10 }, (_, i) => `/img/shop/u${String(i + 1).padStart(2, '0')}.webp`);
+const EVERY_MS = 2000;
 
-/** En-tête de l'accueil : photos qui défilent toutes les 3 secondes en fondu. */
+/** En-tête de l'accueil : photos qui défilent toutes les 2 secondes en fondu. */
 export default function HeroCarousel({ children }: { children: ReactNode }) {
   const [i, setI] = useState(0);
   useEffect(() => {

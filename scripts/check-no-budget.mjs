@@ -18,6 +18,7 @@ const SHOP_FILES = [
   'web/src/lib/auth.tsx',
   'web/src/styles.css',
   'web/src/pages/Home.tsx',
+  'web/src/components/ServiceSections.tsx',
   'web/src/pages/Privacy.tsx',
   'web/src/pages/Terms.tsx',
   'web/src/pages/shop/',

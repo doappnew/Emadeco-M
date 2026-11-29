@@ -8,9 +8,9 @@ import { ErrorState, SectionTitle, Spinner } from '../components/ui';
 import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useAsync } from '../lib/hooks';
-import { formatPi, type Product } from '../lib/shop';
+import { type Product } from '../lib/shop';
 import type { Category, PortfolioItem, ProviderCardData } from '../lib/types';
-import { ProductCard } from './shop/ProductCard';
+import { CategoryJump, groupByCategory, ServiceSections } from '../components/ServiceSections';
 
 interface HomeData {
   categories: Category[];
@@ -115,36 +115,16 @@ function HomeContent() {
       {(loading || shop.loading) && !data && <Spinner />}
       {error && <ErrorState message={error} onRetry={reload} />}
 
-      {shop.data && shop.data.products.length > 0 && (
+      {data && shop.data && shop.data.products.length > 0 && (
         <>
-          <SectionTitle action={<Link to="/boutique">Voir la boutique</Link>}>Boutique</SectionTitle>
-          <div className="prod-strip">
-            {shop.data.products.slice(0, 8).map((p) => (
-              <ProductCard key={p.id} p={p} compact />
-            ))}
-          </div>
-          <p className="muted small">Prix en Pi — par exemple {formatPi(shop.data.products[0]!.price_pi)}.</p>
+          <SectionTitle action={<Link to="/boutique">Toute la boutique</Link>}>Nos catégories</SectionTitle>
+          <CategoryJump groups={groupByCategory(shop.data.products, data.categories)} />
+          <ServiceSections groups={groupByCategory(shop.data.products, data.categories)} />
         </>
       )}
 
       {data && (
         <>
-          <SectionTitle action={<Link to="/boutique">Voir tout</Link>}>Nos catégories</SectionTitle>
-          <div className="cat-grid">
-            {data.categories.slice(0, 6).map((c) => (
-              <CategoryCard key={c.id} c={c} to={`/boutique?category=${c.slug}`} />
-            ))}
-          </div>
-          {data.categories.length > 6 && (
-            <div className="chips-row" aria-label="Autres catégories">
-              {data.categories.slice(6).map((c) => (
-                <Link key={c.id} to={`/boutique?category=${c.slug}`} className="chip">
-                  {c.name}
-                </Link>
-              ))}
-            </div>
-          )}
-
           {data.featured.length > 0 && (
             <>
               <SectionTitle action={<Link to="/explorer?tab=works">Tout voir</Link>}>Réalisations à la une</SectionTitle>
