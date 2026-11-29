@@ -19,6 +19,7 @@ const SHOP_FILES = [
   'web/src/styles.css',
   'web/src/pages/Home.tsx',
   'web/src/components/ServiceSections.tsx',
+  'web/src/lib/i18n-en.ts',
   'web/src/pages/Privacy.tsx',
   'web/src/pages/Terms.tsx',
   'web/src/pages/shop/',

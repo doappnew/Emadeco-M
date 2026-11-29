@@ -125,5 +125,4 @@ export const EN: Record<string, string> = {
   'Suspendu': 'Suspended',
   'EMADECO — Excellence, professionnalisme, innovation et respect.': 'EMADECO — Excellence, professionalism, innovation and respect.',
   'Langue': 'Language',
-  'Tous les prix sont des prix de test en Pi (réseau d’essai).': 'All prices are test prices in Pi (test network).',
 };
