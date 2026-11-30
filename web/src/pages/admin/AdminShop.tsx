@@ -6,7 +6,7 @@ import { useAsync } from '../../lib/hooks';
 import { formatPi, ORDER_TONE, type Order, type OrderStatus, type Product } from '../../lib/shop';
 
 const PRESETS = [
-  ...Array.from({ length: 39 }, (_, i) => `/img/shop/u${String(i + 1).padStart(2, '0')}.webp`),
+  ...Array.from({ length: 26 }, (_, i) => `/img/shop/u${i + 14}.webp`),
   ...Array.from({ length: 28 }, (_, i) => `/img/shop/b${String(i + 1).padStart(2, '0')}.webp`),
 ];
 

@@ -236,9 +236,9 @@ describe('RLS — écriture', () => {
 
 describe('boutique — SQL', () => {
   it('la base démarre avec le catalogue d’exemple (13 produits, prix modifiables par l’administrateur)', async () => {
-    expect((await q("select count(*)::int n from products where kind = 'service'"))[0]!.n).toBe(39);
+    expect((await q("select count(*)::int n from products where kind = 'service'"))[0]!.n).toBe(26);
     expect((await q("select count(*)::int n from products where kind = 'product'"))[0]!.n).toBe(28);
-    expect((await q("select count(*)::int n from products where image_path like '/img/shop/u%'"))[0]!.n).toBe(39);
+    expect((await q("select count(*)::int n from products where image_path like '/img/shop/u%'"))[0]!.n).toBe(26);
   });
   it('anonyme : voit les produits actifs, jamais les inactifs ni les commandes', async () => {
     await db.exec(`insert into products (title, price_pi, is_active) values ('Actif', 1, true), ('Inactif', 1, false)`);
@@ -246,7 +246,7 @@ describe('boutique — SQL', () => {
       const titles = (await q('select title from products')).map((r) => r.title);
       expect(titles).toContain('Actif');
       expect(titles).not.toContain('Inactif');
-      expect(titles.length).toBe(68);
+      expect(titles.length).toBe(55);
       expect((await q('select count(*)::int n from orders'))[0]!.n).toBe(0);
     });
     await db.exec(`delete from products`);
