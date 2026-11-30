@@ -1,5 +1,6 @@
 /** Traductions anglaises. La clé est le texte français tel qu'il apparaît dans l'interface. */
 export const EN: Record<string, string> = {
+  "Achetez directement, nous livrons chez vous.": "Buy directly, we deliver to your door.",
   "Quel service ?": "Which service?",
   "Tous les services": "All services",
   "Services": "Services",

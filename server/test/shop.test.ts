@@ -112,6 +112,29 @@ describe('boutique — commande', () => {
   });
 });
 
+describe('boutique — services sur devis et produits à acheter', () => {
+  it('filtre par type ; un service ne peut pas être commandé, seulement demandé sur devis', async () => {
+    const { http, store, login } = await setup();
+    const u = await login('alice');
+    const cat = (await store.select('service_categories', { limit: 1 }))[0]!;
+    const [svc] = await store.insert('products', { kind: 'service', title: 'Décor de mariage', description: null, category_id: cat.id, price_pi: 1, image_path: null, is_active: true, sort_order: 1 });
+    const all = (await http.get('/api/shop/products').set(u.auth)).body.products as { kind: string; id: string }[];
+    expect(all.some((p) => p.id === svc!.id && p.kind === 'service')).toBe(true);
+    const onlyServices = (await http.get('/api/shop/products?kind=service').set(u.auth)).body.products as { kind: string }[];
+    expect(onlyServices.length).toBeGreaterThan(0);
+    expect(onlyServices.every((p) => p.kind === 'service')).toBe(true);
+    const onlyProducts = (await http.get('/api/shop/products?kind=product').set(u.auth)).body.products as { kind: string }[];
+    expect(onlyProducts.every((p) => p.kind === 'product')).toBe(true);
+    const r = await http.post('/api/shop/orders').set(u.auth).send({ product_id: svc!.id, quantity: 1, delivery });
+    expect(r.status).toBe(409);
+    expect(r.body.error.code).toBe('quote_only');
+    const q = await http.post('/api/quotes/requests').set(u.auth).send({ product_id: svc!.id, contact_name: 'Awa Koffi', phone: '+229 97 00 00 00', details: 'Mariage de 80 invités, salle à décorer.' });
+    expect(q.status).toBe(201);
+    const prod = onlyProducts[0] as unknown as { id: string };
+    expect((await http.post('/api/quotes/requests').set(u.auth).send({ product_id: prod.id, contact_name: 'Awa Koffi', phone: '+229 97 00 00 00', details: 'Mariage de 80 invités, salle à décorer.' })).status).toBe(404);
+  });
+});
+
 describe('boutique — plafond PI_MAX_PAYMENT', () => {
   it('lit le plafond depuis la configuration (absent, invalide ou ≤ 0 = aucun plafond)', () => {
     const base = { NODE_ENV: 'test' } as Record<string, string>;

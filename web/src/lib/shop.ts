@@ -20,6 +20,7 @@ export interface Product {
   category_slug: string | null;
   is_active: boolean;
   sort_order: number;
+  kind: 'service' | 'product';
 }
 
 export type OrderStatus = 'awaiting_payment' | 'paid' | 'preparing' | 'delivered' | 'cancelled';

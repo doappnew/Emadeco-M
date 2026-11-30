@@ -5,7 +5,7 @@ import { useT } from '../lib/i18n';
 
 const TABS = [
   { to: '/', label: 'Accueil', icon: Home, end: true },
-  { to: '/boutique', label: 'Services', icon: Store },
+  { to: '/boutique', label: 'Boutique', icon: Store },
   { to: '/explorer', label: 'Prestataires', icon: Compass },
   { to: '/commandes', label: 'Commandes', icon: Package },
   { to: '/profil', label: 'Profil', icon: User },

@@ -57,7 +57,7 @@ export default function Home() {
             role="search"
             onSubmit={(e) => {
               e.preventDefault();
-              nav(`/boutique${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ''}`);
+              nav(`/services${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ''}`);
             }}
           >
             <Search size={18} aria-hidden />
@@ -110,7 +110,7 @@ export default function Home() {
 function HomeContent() {
   const { t } = useT();
   const home = useAsync(() => api.get<HomeData>('/home'), []);
-  const shop = useAsync(() => api.get<{ products: Product[] }>('/shop/products'), []);
+  const shop = useAsync(() => api.get<{ products: Product[] }>('/shop/products?kind=service'), []);
   const { data, loading, error, reload } = home;
 
   return (
@@ -120,7 +120,7 @@ function HomeContent() {
 
       {data && shop.data && shop.data.products.length > 0 && (
         <>
-          <SectionTitle action={<Link to="/boutique">{t('Tous les services')}</Link>}>{t('Nos catégories')}</SectionTitle>
+          <SectionTitle action={<Link to="/services">{t('Tous les services')}</Link>}>{t('Nos catégories')}</SectionTitle>
           <CategoryJump groups={groupByCategory(shop.data.products, data.categories)} />
           <ServiceSections groups={groupByCategory(shop.data.products, data.categories)} />
         </>

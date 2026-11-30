@@ -15,12 +15,18 @@ export function ProductCard({ p, compact }: { p: Product; compact?: boolean }) {
         <strong>{p.title}</strong>
         {!compact && p.description && <p className="svc-desc">{p.description}</p>}
         <span className="svc-price">
-          <small>{t('À partir de')}</small>
+          {p.kind === 'service' && <small>{t('À partir de')}</small>}
           <b>{formatPi(p.price_pi)}</b>
         </span>
-        <Link to={`/prestations/nouvelle?service=${p.id}`} className="btn btn-primary btn-sm btn-block">
-          {t('Demander un devis')}
-        </Link>
+        {p.kind === 'service' ? (
+          <Link to={`/prestations/nouvelle?service=${p.id}`} className="btn btn-primary btn-sm btn-block">
+            {t('Demander un devis')}
+          </Link>
+        ) : (
+          <Link to={`/boutique/${p.id}/commande?qty=1`} className="btn btn-primary btn-sm btn-block">
+            {t('Acheter')}
+          </Link>
+        )}
         {!compact && (
           <Link to={`/boutique/${p.id}`} className="svc-more">
             {t('Détails')}

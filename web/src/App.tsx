@@ -52,7 +52,8 @@ export default function App() {
                 <Route index element={<Home />} />
                 <Route path="confidentialite" element={<Privacy />} />
                 <Route path="conditions" element={<Terms />} />
-                <Route path="boutique" element={<RequireAuth><Shop /></RequireAuth>} />
+                <Route path="boutique" element={<RequireAuth><Shop kind="product" /></RequireAuth>} />
+                <Route path="services" element={<RequireAuth><Shop kind="service" /></RequireAuth>} />
                 <Route path="boutique/:id" element={<RequireAuth><ProductPage /></RequireAuth>} />
                 <Route path="boutique/:id/commande" element={<RequireAuth><Checkout /></RequireAuth>} />
                 <Route path="commandes" element={<RequireAuth><Orders /></RequireAuth>} />

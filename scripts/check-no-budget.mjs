@@ -10,6 +10,7 @@ const SHOP_FILES = [
   'server/src/routes/quotes.ts',
   'server/src/lib/quoteValidation.ts',
   'supabase/migrations/0010_quotes.sql',
+  'supabase/migrations/0011_product_kind.sql',
   'web/src/lib/quotes.ts',
   'web/src/pages/QuoteRequest.tsx',
   'web/src/pages/Quotes.tsx',

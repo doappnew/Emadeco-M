@@ -33,6 +33,7 @@ export async function productView(ctx: Ctx, p: Row, cats: Row[]) {
     category_slug: (c?.slug as string | undefined) ?? null,
     is_active: p.is_active as boolean,
     sort_order: p.sort_order as number,
+    kind: ((p.kind as string | undefined) ?? 'product') as 'service' | 'product',
   };
 }
 
@@ -82,12 +83,13 @@ export function shopRoutes(ctx: Ctx) {
   // ---------------------------------------------------------------- Catalogue
   r.get(
     '/products',
-    ah(async (_req, res) => {
+    ah(async (req, res) => {
       const [cats, products] = await Promise.all([
         activeCats(),
         store.select('products', { eq: { is_active: true }, order: { col: 'sort_order', asc: true } }),
       ]);
-      const views = await Promise.all(products.map((p) => productView(ctx, p, cats)));
+      const kind = req.query.kind === 'service' || req.query.kind === 'product' ? req.query.kind : null;
+      const views = await Promise.all(products.filter((p) => !kind || ((p.kind as string | undefined) ?? 'product') === kind).map((p) => productView(ctx, p, cats)));
       const categories = cats
         .map((c) => ({ id: c.id as string, slug: c.slug as string, name: c.name as string, count: views.filter((v) => v.category_id === c.id).length }))
         .filter((c) => c.count > 0);
@@ -112,6 +114,7 @@ export function shopRoutes(ctx: Ctx) {
       const body = parse(orderCreateSchema, req.body);
       const [p] = await store.select('products', { eq: { id: body.product_id, is_active: true }, limit: 1 });
       if (!p) throw notFound('Ce produit n’est plus disponible.');
+      if (((p.kind as string | undefined) ?? 'product') === 'service') throw conflict('Ce service se demande sur devis.', 'quote_only');
       const open = await store.count('orders', { eq: { client_id: req.user!.id, status: 'awaiting_payment' } });
       if (open >= 10) throw conflict('Vous avez trop de commandes en attente de paiement. Réglez ou annulez-en.', 'too_many_open');
       const unit = Number(p.price_pi);

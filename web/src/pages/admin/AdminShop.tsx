@@ -7,7 +7,7 @@ import { formatPi, ORDER_TONE, type Order, type OrderStatus, type Product } from
 
 const PRESETS = [
   ...Array.from({ length: 39 }, (_, i) => `/img/shop/u${String(i + 1).padStart(2, '0')}.webp`),
-  ...Array.from({ length: 28 }, (_, i) => `/img/shop/p${String(i + 1).padStart(2, '0')}.webp`),
+  ...Array.from({ length: 28 }, (_, i) => `/img/shop/b${String(i + 1).padStart(2, '0')}.webp`),
 ];
 
 interface CatalogData {
@@ -41,12 +41,12 @@ export function AdminProducts() {
       <button className="btn btn-primary btn-block" onClick={() => setEditing('new')}>
         Ajouter un produit
       </button>
-      {data.categories.map((c) => {
-        const items = data.products.filter((p) => p.category_id === c.id);
+      {(['product', 'service'] as const).map((k) => {
+        const items = data.products.filter((p) => p.kind === k);
         if (!items.length) return null;
         return (
-          <section key={c.id}>
-            <h2 className="admin-cat">{c.name}</h2>
+          <section key={k}>
+            <h2 className="admin-cat">{k === 'product' ? 'Boutique — produits à acheter' : 'Accueil — services sur devis'}</h2>
             <ul className="list">
               {items.map((p) => (
                 <li key={p.id} className="list-item admin-prod">
@@ -66,27 +66,6 @@ export function AdminProducts() {
           </section>
         );
       })}
-      {data.products.some((p) => !p.category_id) && (
-        <section>
-          <h2 className="admin-cat">Sans catégorie</h2>
-          <ul className="list">
-            {data.products
-              .filter((p) => !p.category_id)
-              .map((p) => (
-                <li key={p.id} className="list-item admin-prod">
-                  <Img src={p.image_url} alt="" className="order-thumb" />
-                  <div>
-                    <strong>{p.title}</strong>
-                    <p className="muted">{formatPi(p.price_pi)}</p>
-                  </div>
-                  <button className="btn btn-outline btn-sm" onClick={() => setEditing(p)}>
-                    Modifier
-                  </button>
-                </li>
-              ))}
-          </ul>
-        </section>
-      )}
     </>
   );
 }
@@ -99,6 +78,7 @@ function ProductForm({ cats, product, onClose }: { cats: CatalogData['categories
   const [categoryId, setCategoryId] = useState(product?.category_id ?? '');
   const [preset, setPreset] = useState(product?.image_path?.startsWith('/') ? product.image_path : '');
   const [file, setFile] = useState<File | null>(null);
+  const [kind, setKind] = useState<'service' | 'product'>(product?.kind ?? 'product');
   const [active, setActive] = useState(product?.is_active ?? true);
   const [sort, setSort] = useState(String(product?.sort_order ?? 0));
   const [busy, setBusy] = useState(false);
@@ -113,6 +93,7 @@ function ProductForm({ cats, product, onClose }: { cats: CatalogData['categories
         category_id: categoryId || null,
         price_pi: Number(price.replace(',', '.')),
         is_active: active,
+        kind,
         sort_order: Number(sort) || 0,
       };
       if (preset && !file) body.image_path = preset;
@@ -183,6 +164,12 @@ function ProductForm({ cats, product, onClose }: { cats: CatalogData['categories
       </Field>
       <Field label="… ou envoyer une nouvelle photo" hint="JPEG, PNG ou WebP, 5 Mo maximum.">
         <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+      </Field>
+      <Field label="Type" hint="Service : sur devis (accueil). Produit : achat direct (boutique).">
+        <select value={kind} onChange={(e) => setKind(e.target.value as 'service' | 'product')}>
+          <option value="product">Produit à acheter (boutique)</option>
+          <option value="service">Service sur devis (accueil)</option>
+        </select>
       </Field>
       <Field label="Ordre d’affichage">
         <input value={sort} onChange={(e) => setSort(e.target.value)} inputMode="numeric" pattern="[0-9]{1,6}" />

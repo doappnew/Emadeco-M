@@ -62,11 +62,13 @@ export const productCreateSchema = z
     image_path: imagePath.nullable().optional(),
     is_active: z.boolean().default(true),
     sort_order: z.number().int().min(0).max(100000).default(0),
+    kind: z.enum(['service', 'product']).default('product'),
   })
   .strict();
 
 export const productUpdateSchema = z
   .object({
+    kind: z.enum(['service', 'product']).optional(),
     title: text(2, 120).optional(),
     description: optText(1500),
     category_id: uuid.nullable().optional(),

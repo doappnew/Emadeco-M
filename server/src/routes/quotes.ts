@@ -172,7 +172,7 @@ export function quoteRoutes(ctx: Ctx) {
       let productId: string | null = null;
       if (b.product_id) {
         const [p] = await store.select('products', { eq: { id: b.product_id, is_active: true }, limit: 1 });
-        if (!p) throw notFound('Ce service n’est plus disponible.');
+        if (!p || ((p.kind as string | undefined) ?? 'product') === 'product') throw notFound('Ce service n’est plus disponible.');
         title = p.title as string;
         productId = p.id as string;
       }

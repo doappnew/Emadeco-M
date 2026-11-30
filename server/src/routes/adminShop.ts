@@ -57,6 +57,7 @@ export function adminShopRoutes(ctx: Ctx) {
         image_path: b.image_path ?? null,
         is_active: b.is_active,
         sort_order: b.sort_order,
+        kind: b.kind,
       });
       await logAdmin(store, req.user!.id, 'shop.product.create', 'product', p.id, { title: b.title });
       res.status(201).json({ product: await productView(ctx, p, await allCats()) });
