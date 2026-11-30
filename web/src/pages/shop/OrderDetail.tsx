@@ -6,7 +6,7 @@ import { api, errorMessage } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { formatDateTime } from '../../lib/format';
 import { useAsync } from '../../lib/hooks';
-import { formatPi, ORDER_TONE, payOrder, type Order } from '../../lib/shop';
+import { formatAddress, formatPi, ORDER_TONE, payOrder, type Order } from '../../lib/shop';
 import { useT } from '../../lib/i18n';
 
 export default function OrderDetail() {
@@ -74,7 +74,7 @@ export default function OrderDetail() {
         <dd>{o.phone}</dd>
         <dt>{t('Adresse')}</dt>
         <dd>
-          {o.address}, {o.city} ({o.province ?? ''}) {o.postal_code ?? ''}, {o.country}
+          {formatAddress(o)}
         </dd>
         <dt>{t('Commandée le')}</dt>
         <dd>{formatDateTime(o.created_at)}</dd>

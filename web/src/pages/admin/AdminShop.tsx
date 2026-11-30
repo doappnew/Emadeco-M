@@ -3,7 +3,7 @@ import { Chip, EmptyState, ErrorState, Field, Img, Spinner, useToast } from '../
 import { api, errorMessage } from '../../lib/api';
 import { formatDateTime } from '../../lib/format';
 import { useAsync } from '../../lib/hooks';
-import { formatPi, ORDER_TONE, type Order, type OrderStatus, type Product } from '../../lib/shop';
+import { formatAddress, formatPi, ORDER_TONE, type Order, type OrderStatus, type Product } from '../../lib/shop';
 
 const PRESETS = [
   ...Array.from({ length: 26 }, (_, i) => `/img/shop/u${i + 14}.webp`),
@@ -283,7 +283,7 @@ export function AdminOrders() {
             <p>
               <strong>Livrer à :</strong> {o.recipient_name}, {o.phone}
               <br />
-              {o.address}, {o.city} ({o.province ?? ''}) {o.postal_code ?? ''}, {o.country}
+              {formatAddress(o)}
             </p>
             {o.notes && <p className="muted">Précisions : {o.notes}</p>}
             {o.pi_txid && <p className="muted small">Transaction : {o.pi_txid.slice(0, 16)}…</p>}

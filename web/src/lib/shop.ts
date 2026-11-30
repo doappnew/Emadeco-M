@@ -38,7 +38,7 @@ export interface Order {
   recipient_name: string;
   phone: string;
   country: string;
-  city: string;
+  city: string | null;
   province: string | null;
   postal_code: string | null;
   address: string;
@@ -73,11 +73,13 @@ export interface Delivery {
   apartment?: string;
   street_number: string;
   street_name: string;
-  city: string;
-  province: string;
   postal_code: string;
   notes?: string;
 }
+
+/** Adresse affichée : rue, ville si connue (anciennes commandes), province, code postal, pays. */
+export const formatAddress = (o: { address: string; city?: string | null; province?: string | null; postal_code?: string | null; country: string }) =>
+  [o.address, o.city, o.province, o.postal_code, o.country].filter(Boolean).join(', ');
 
 /** « 0,85 π » — prix en Pi. */
 export const formatPi = (n: number) => `${n.toLocaleString('fr-FR', { maximumFractionDigits: 4 })} π`;

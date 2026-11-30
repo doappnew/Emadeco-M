@@ -12,6 +12,7 @@ const SHOP_FILES = [
   'supabase/migrations/0010_quotes.sql',
   'supabase/migrations/0011_product_kind.sql',
   'supabase/migrations/0012_services_26.sql',
+  'supabase/migrations/0013_orders_simple_address.sql',
   'web/src/lib/quotes.ts',
   'web/src/pages/QuoteRequest.tsx',
   'web/src/pages/Quotes.tsx',

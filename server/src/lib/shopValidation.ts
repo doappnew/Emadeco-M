@@ -30,20 +30,27 @@ const postalCode = z.preprocess(
   z.string().regex(/^[A-Z][0-9][A-Z] [0-9][A-Z][0-9]$/, 'Code postal invalide (exemple : H2X 1Y4).'),
 );
 
-/** Adresse de livraison au Canada : appartement, numéro civique, rue, ville, province, code postal. */
+/** Province ou territoire déduit de la première lettre du code postal canadien (la ville n'est pas demandée). */
+export function provinceOfPostal(code: string): string | null {
+  const c = code.replace(/\s+/g, '').toUpperCase();
+  const map: Record<string, string> = { A: 'NL', B: 'NS', C: 'PE', E: 'NB', G: 'QC', H: 'QC', J: 'QC', K: 'ON', L: 'ON', M: 'ON', N: 'ON', P: 'ON', R: 'MB', S: 'SK', T: 'AB', V: 'BC', Y: 'YT' };
+  if (c[0] === 'X') return /^X0[ABC]/.test(c) ? 'NU' : 'NT';
+  return map[c[0] ?? ''] ?? null;
+}
+
+/** Adresse de livraison au Canada : appartement, numéro civique, rue et code postal (comme dans les pays développés). */
 export const deliverySchema = z
   .object({
     recipient_name: text(2, 80),
     phone: z.preprocess(pre, z.string().regex(/^[+0-9 ()-]{6,30}$/, 'Numéro de téléphone invalide.')),
     apartment: optText(20),
     street_number: text(1, 12),
-    street_name: text(2, 120),
-    city: text(2, 80),
-    province: z.enum(PROVINCES),
+    street_name: text(3, 120),
     postal_code: postalCode,
     notes: optText(500),
   })
-  .strict();
+  .strict()
+  .refine((d) => provinceOfPostal(d.postal_code) !== null, { message: 'Code postal canadien invalide.', path: ['postal_code'] });
 
 export const orderCreateSchema = z
   .object({

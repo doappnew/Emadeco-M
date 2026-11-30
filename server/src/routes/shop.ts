@@ -5,7 +5,7 @@ import { badRequest, conflict, forbidden, notFound } from '../lib/errors.js';
 import { ah, idParam, parse } from '../lib/http.js';
 import { amt, approvePayment, completePayment, getPayment, type PiPayment } from '../lib/piPayments.js';
 import { nn } from '../lib/validation.js';
-import { orderCreateSchema, paymentCompleteSchema, paymentIdSchema } from '../lib/shopValidation.js';
+import { provinceOfPostal, orderCreateSchema, paymentCompleteSchema, paymentIdSchema } from '../lib/shopValidation.js';
 import { requireAuth } from '../middleware.js';
 import type { Row } from '../store/types.js';
 
@@ -51,7 +51,7 @@ export async function orderView(ctx: Ctx, o: Row) {
     recipient_name: o.recipient_name as string,
     phone: o.phone as string,
     country: o.country as string,
-    city: o.city as string,
+    city: (o.city as string | null) ?? null,
     province: (o.province as string | null) ?? null,
     postal_code: (o.postal_code as string | null) ?? null,
     address: o.address as string,
@@ -133,8 +133,8 @@ export function shopRoutes(ctx: Ctx) {
         recipient_name: body.delivery.recipient_name,
         phone: body.delivery.phone,
         country: 'Canada',
-        city: body.delivery.city,
-        province: body.delivery.province,
+        city: null,
+        province: provinceOfPostal(body.delivery.postal_code),
         postal_code: body.delivery.postal_code,
         address: `${body.delivery.apartment ? `app. ${body.delivery.apartment}, ` : ''}${body.delivery.street_number} ${body.delivery.street_name}`,
         landmark: null,
@@ -223,7 +223,7 @@ export function shopRoutes(ctx: Ctx) {
     if (!paid) return (await store.select('orders', { eq: { id: order.id }, limit: 1 }))[0]!;
     await notify(store, { user_id: user.id as string, type: 'system', title: 'Paiement reçu', body: `Commande « ${paid.product_title} » payée. Nous la préparons.` });
     const admins = await store.select('profiles', { eq: { role: 'admin', status: 'active' } });
-    await Promise.all(admins.map((a) => notify(store, { user_id: a.id, type: 'system', title: 'Nouvelle commande payée', body: `${paid.product_title} × ${paid.quantity} — ${paid.city}` })));
+    await Promise.all(admins.map((a) => notify(store, { user_id: a.id, type: 'system', title: 'Nouvelle commande payée', body: `${paid.product_title} × ${paid.quantity} — ${paid.postal_code ?? paid.address}` })));
     return paid;
   }
 

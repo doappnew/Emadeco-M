@@ -53,7 +53,7 @@ async function setup(withKey = true, extra: Record<string, string> = {}) {
   return { http, store, pi, login };
 }
 
-const delivery = { recipient_name: 'Awa Koffi', phone: '+1 514 555 0100', apartment: '204', street_number: '123', street_name: 'rue Sainte-Catherine Est', city: 'Montréal', province: 'QC', postal_code: 'h2x1y4' };
+const delivery = { recipient_name: 'Awa Koffi', phone: '+1 514 555 0100', apartment: '204', street_number: '123', street_name: 'rue Sainte-Catherine Est', postal_code: 'h2x1y4' };
 
 describe('boutique — accès et catalogue', () => {
   it('exige une connexion', async () => {
@@ -82,7 +82,8 @@ describe('boutique — commande', () => {
     expect(r.status).toBe(201);
     expect(r.body.order.total_pi).toBeCloseTo(p.price_pi * 3, 4);
     expect(r.body.order.status).toBe('awaiting_payment');
-    expect(r.body.order.city).toBe('Montréal');
+    expect(r.body.order.province).toBe('QC');
+    expect(r.body.order.city).toBeNull();
     expect(r.body.order.province).toBe('QC');
     expect(r.body.order.postal_code).toBe('H2X 1Y4');
     expect(r.body.order.country).toBe('Canada');
@@ -132,6 +133,24 @@ describe('boutique — services sur devis et produits à acheter', () => {
     expect(q.status).toBe(201);
     const prod = onlyProducts[0] as unknown as { id: string };
     expect((await http.post('/api/quotes/requests').set(u.auth).send({ product_id: prod.id, contact_name: 'Awa Koffi', phone: '+229 97 00 00 00', details: 'Mariage de 80 invités, salle à décorer.' })).status).toBe(404);
+  });
+});
+
+describe('boutique — adresse canadienne simplifiée', () => {
+  it('ne demande ni pays, ni ville, ni province : la province vient du code postal', async () => {
+    const { http, login } = await setup();
+    const u = await login('alice');
+    const prod = ((await http.get('/api/shop/products?kind=product').set(u.auth)).body.products as { id: string }[])[0]!;
+    const ok = await http.post('/api/shop/orders').set(u.auth).send({ product_id: prod.id, quantity: 1, delivery: delivery });
+    expect(ok.status).toBe(201);
+    expect(ok.body.order.country).toBe('Canada');
+    expect(ok.body.order.province).toBe('QC');
+    expect(ok.body.order.postal_code).toBe('H2X 1Y4');
+    expect(ok.body.order.address).toBe('app. 204, 123 rue Sainte-Catherine Est');
+    const bad = await http.post('/api/shop/orders').set(u.auth).send({ product_id: prod.id, quantity: 1, delivery: { ...delivery, postal_code: 'D1A 1A1' } });
+    expect(bad.status).toBe(400);
+    const extra = await http.post('/api/shop/orders').set(u.auth).send({ product_id: prod.id, quantity: 1, delivery: { ...delivery, city: 'Montréal' } });
+    expect(extra.status).toBe(400);
   });
 });
 

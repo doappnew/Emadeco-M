@@ -5,10 +5,10 @@ import { ErrorState, Field, Img, Spinner, useToast } from '../../components/ui';
 import { api, errorMessage } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { useAsync } from '../../lib/hooks';
-import { formatPi, payOrder, PROVINCES, type Delivery, type Order, type Product } from '../../lib/shop';
+import { formatPi, payOrder, type Delivery, type Order, type Product } from '../../lib/shop';
 import { useT } from '../../lib/i18n';
 
-const EMPTY: Delivery = { recipient_name: '', phone: '', apartment: '', street_number: '', street_name: '', city: '', province: 'QC', postal_code: '', notes: '' };
+const EMPTY: Delivery = { recipient_name: '', phone: '', apartment: '', street_number: '', street_name: '', postal_code: '', notes: '' };
 
 /** Commande : informations de livraison d'abord, paiement Pi ensuite. */
 export default function Checkout() {
@@ -93,18 +93,6 @@ export default function Checkout() {
         </Field>
         <Field label={t('Rue *')} hint={t('Exemple : rue Sainte-Catherine Est')}>
           <input value={f.street_name} onChange={on('street_name')} required minLength={2} maxLength={120} />
-        </Field>
-        <Field label={t('Ville *')}>
-          <input value={f.city} onChange={on('city')} required minLength={2} maxLength={80} autoComplete="address-level2" />
-        </Field>
-        <Field label={t('Province ou territoire *')}>
-          <select value={f.province} onChange={on('province')} required autoComplete="address-level1">
-            {PROVINCES.map((p) => (
-              <option key={p.code} value={p.code}>
-                {p.name}
-              </option>
-            ))}
-          </select>
         </Field>
         <Field label={t('Code postal *')} hint={t('Exemple : H2X 1Y4')}>
           <input value={f.postal_code} onChange={on('postal_code')} required maxLength={7} pattern="[A-Za-z][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]" autoComplete="postal-code" />
